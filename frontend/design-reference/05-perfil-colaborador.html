@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowControl AI - Perfil do Colaborador</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#869585",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#881d28",
+                    "surface-bright": "#393939",
+                    "surface-container-highest": "#353534",
+                    "inverse-on-surface": "#313030",
+                    "on-primary-fixed-variant": "#005320",
+                    "surface-tint": "#53e076",
+                    "success": "#1ED760",
+                    "primary-container": "#1db954",
+                    "secondary-fixed-dim": "#c7c6c6",
+                    "on-surface": "#e5e2e1",
+                    "surface-elevated": "#282828",
+                    "on-primary-fixed": "#002108",
+                    "surface": "#181818",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-dim": "#131313",
+                    "surface-container": "#201f1f",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "primary-fixed": "#72fe8f",
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary": "#680114",
+                    "secondary-container": "#484949",
+                    "on-surface-variant": "#bccbb9",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#2f3131",
+                    "tertiary-container": "#ff767b",
+                    "inverse-primary": "#006e2d",
+                    "surface-variant": "#353534",
+                    "secondary-fixed": "#e3e2e2",
+                    "tertiary-fixed": "#ffdad9",
+                    "on-tertiary-container": "#730a1b",
+                    "on-secondary-fixed-variant": "#464747",
+                    "error": "#F15E6C",
+                    "text-primary": "#FFFFFF",
+                    "warning": "#FFA42B",
+                    "on-primary": "#003914",
+                    "primary-fixed-dim": "#53e076",
+                    "secondary": "#c7c6c6",
+                    "outline-variant": "#3d4a3d",
+                    "surface-container-lowest": "#0e0e0e",
+                    "text-secondary": "#B3B3B3",
+                    "background": "#121212",
+                    "tertiary": "#ffb3b3",
+                    "on-secondary-container": "#b8b8b8",
+                    "on-primary-container": "#004118",
+                    "on-tertiary-fixed": "#400009",
+                    "tertiary-fixed-dim": "#ffb3b3",
+                    "on-background": "#e5e2e1",
+                    "surface-container-high": "#2a2a2a",
+                    "on-error": "#690005",
+                    "primary": "#53e076"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "margin-desktop": "40px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["JetBrains Mono"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+      body {
+        background-color: #121212;
+        color: #e5e2e1;
+        font-family: 'Hanken Grotesk', sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .glass-card {
+        background: rgba(24, 24, 24, 0.8);
+        backdrop-filter: blur(12px);
+      }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-60 bg-surface flex flex-col py-margin-desktop z-50">
+<div class="px-6 mb-10">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">FlowControl AI</h1>
+<p class="text-label-sm font-label-sm text-text-secondary mt-1">Engineering Insights</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active: Perfil do Colaborador -->
+<a class="flex items-center text-primary font-bold border-l-4 border-primary pl-3 py-3 hover:bg-surface-elevated transition-colors duration-200 Active: scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">person</span>
+<span class="text-label-md font-label-md">Perfil do Colaborador</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard Geral</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">settings_input_component</span>
+<span class="text-label-md font-label-md">Configurações de Ingestão</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">timeline</span>
+<span class="text-label-md font-label-md">Métricas de Fluxo</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-2">
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-2 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+<span class="text-label-md font-label-md">Suporte</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-2 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">description</span>
+<span class="text-label-md font-label-md">Documentação</span>
+</a>
+<div class="mt-4 pt-4 border-t border-surface-elevated flex items-center gap-3 px-2">
+<img alt="Engineering Manager Profile" class="w-8 h-8 rounded-full bg-surface-elevated" data-alt="Close up professional headshot of a modern engineering manager, minimalist artistic style with soft neon green rim lighting against a deep charcoal background, conveying intelligence and leadership in a tech-first corporate environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLBRwAFdKf9VvskDH3CjIpYFo7rM7xCOxQAbQjH-oJHBTx9D5cdMFxO_x4STBokD3FkOVj6f3TxfN9SUuFQaUGYABWgT6wcgso3QSganBZEbbP1NAPzZA57U4h5psLeS3Y-dnPtN2eTAQcIQflABVbflhEI2m1vHqYEOpshA2QlMYKWkqdMArCU9GJBhyVZj6zvo01kUL35EiZ14XNsTs3vt4lxJ8JW-HP-xFoWKWZrV4XzX4WAkZcqym7fIyytJx4xkDXX8INqA"/>
+<div>
+<p class="text-label-md font-bold text-text-primary">Alex Rivera</p>
+<p class="text-[10px] text-text-secondary uppercase tracking-wider">Manager</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="flex justify-between items-center h-16 px-margin-desktop ml-60 w-[calc(100%-240px)] bg-surface fixed top-0 z-40">
+<div class="flex items-center bg-surface-elevated px-4 py-2 rounded-full w-96">
+<span class="material-symbols-outlined text-text-secondary mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md text-text-primary w-full p-0" placeholder="Buscar colaborador ou MR..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-elevated rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined text-text-secondary">sync</span>
+</button>
+<button class="hover:bg-surface-elevated rounded-full p-2 transition-colors relative">
+<span class="material-symbols-outlined text-text-secondary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="hover:bg-surface-elevated rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined text-text-secondary">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-60 pt-24 px-margin-desktop pb-12 min-h-screen">
+<!-- Header Section: Bento style -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+<div class="col-span-12 md:col-span-8 bg-surface p-8 rounded-xl flex items-center gap-8 relative overflow-hidden">
+<div class="relative z-10 flex items-center gap-8">
+<div class="relative">
+<img alt="Gabriel Silva Profile" class="w-32 h-32 rounded-full border-4 border-primary/20 p-1" data-alt="High-detail digital portrait of a young software engineer with a focused expression, wearing headphones, illuminated by a glowing emerald green screen light in a dark high-tech home office setup, cinematic depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWdy8Lx1rjniZJwxVaWDAWxEOui5goYl4seu-Rd5U7q4g7XJ_nq16RpsscLbV7Rcp_9O0o5Vlo332tP2P_fO1m1PwnfJjzpIx9eAv9Ra5BamvqNz5MrjzQF4Ex3VYD7KCnm6g1NwPDkCmynPjtNVefxG1AM75ugD2j9g0d9t4O7jUwuu4KfsoCVd51IClRHAKz7i765cH0DA_TRhiAeag0R0kT1EH8v5rGGzv3YswIH958FiLRSxInvQTs1YXuvHz5aZx49nmjWw"/>
+<div class="absolute bottom-2 right-2 w-6 h-6 bg-success border-4 border-surface rounded-full"></div>
+</div>
+<div>
+<span class="px-3 py-1 bg-primary/10 text-primary text-label-sm font-label-sm rounded-full mb-3 inline-block">Sênior Backend Engineer</span>
+<h2 class="text-display-lg font-display-lg text-text-primary">Gabriel Silva</h2>
+<div class="flex items-center gap-6 mt-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-text-secondary text-sm">schedule</span>
+<span class="text-body-md text-text-secondary">Membro desde Out 2022</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-text-secondary text-sm">hub</span>
+<span class="text-body-md text-text-secondary">Squad: Core Commerce</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Abstract visual element -->
+<div class="absolute top-0 right-0 w-64 h-64 opacity-10 pointer-events-none translate-x-1/4 -translate-y-1/4">
+
+</div>
+</div>
+<!-- Performance Quick Stats -->
+<div class="col-span-12 md:col-span-4 bg-primary-container p-8 rounded-xl flex flex-col justify-between text-on-primary-container">
+<div>
+<h3 class="text-headline-sm font-headline-sm mb-2">Pronto para 1:1</h3>
+<p class="text-body-md opacity-90">Análise de fluxo sugere foco em revisão de MRs nesta semana.</p>
+</div>
+<button class="w-full bg-white text-black font-bold py-3 rounded-full hover:opacity-90 transition-all flex items-center justify-center gap-2 mt-4">
+<span class="material-symbols-outlined">event_note</span>
+                    Gerar Pauta da Reunião
+                </button>
+</div>
+</div>
+<!-- Metrics & Participation Grid -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+<!-- Flow Metrics: Cycle vs Execution -->
+<div class="col-span-12 lg:col-span-7 bg-surface p-6 rounded-xl border border-surface-elevated">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-sm font-headline-sm">Flow Metrics <span class="text-text-secondary font-normal text-body-md">(Últimos 30 dias)</span></h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-primary rounded-full"></span>
+<span class="text-label-sm font-label-sm text-text-secondary">Execution</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-outline rounded-full"></span>
+<span class="text-label-sm font-label-sm text-text-secondary">Cycle Time</span>
+</div>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-2 px-2">
+<!-- Simple Bar Visualization -->
+<div class="flex-1 flex flex-col items-center gap-2 group cursor-help">
+<div class="w-full flex items-end gap-1 h-48">
+<div class="flex-1 bg-primary rounded-t h-[65%] group-hover:opacity-80 transition-all"></div>
+<div class="flex-1 bg-outline/20 rounded-t h-[85%] group-hover:bg-outline/40 transition-all"></div>
+</div>
+<span class="text-label-sm font-label-sm text-text-secondary">Sem 1</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group cursor-help">
+<div class="w-full flex items-end gap-1 h-48">
+<div class="flex-1 bg-primary rounded-t h-[40%] group-hover:opacity-80 transition-all"></div>
+<div class="flex-1 bg-outline/20 rounded-t h-[55%] group-hover:bg-outline/40 transition-all"></div>
+</div>
+<span class="text-label-sm font-label-sm text-text-secondary">Sem 2</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group cursor-help">
+<div class="w-full flex items-end gap-1 h-48">
+<div class="flex-1 bg-primary rounded-t h-[75%] group-hover:opacity-80 transition-all"></div>
+<div class="flex-1 bg-outline/20 rounded-t h-[95%] group-hover:bg-outline/40 transition-all"></div>
+</div>
+<span class="text-label-sm font-label-sm text-text-secondary">Sem 3</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group cursor-help">
+<div class="w-full flex items-end gap-1 h-48">
+<div class="flex-1 bg-primary rounded-t h-[50%] group-hover:opacity-80 transition-all"></div>
+<div class="flex-1 bg-outline/20 rounded-t h-[60%] group-hover:bg-outline/40 transition-all"></div>
+</div>
+<span class="text-label-sm font-label-sm text-text-secondary">Sem 4</span>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-surface-elevated grid grid-cols-2 gap-4">
+<div>
+<p class="text-label-sm font-label-sm text-text-secondary uppercase tracking-widest">Avg Cycle Time</p>
+<p class="text-headline-md font-headline-md text-primary">4.2 dias</p>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-text-secondary uppercase tracking-widest">Avg Execution</p>
+<p class="text-headline-md font-headline-md text-text-primary">1.8 dias</p>
+</div>
+</div>
+</div>
+<!-- GitLab Participation -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-6">
+<div class="bg-surface p-6 rounded-xl flex-1 border border-surface-elevated">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-headline-sm font-headline-sm">GitLab Activity</h3>
+<span class="material-symbols-outlined text-text-secondary">more_vert</span>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-elevated rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">call_merge</span>
+</div>
+<span class="text-body-md font-medium">MRs Opened</span>
+</div>
+<span class="text-headline-sm font-headline-sm">24</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-elevated rounded-lg flex items-center justify-center text-success">
+<span class="material-symbols-outlined">rate_review</span>
+</div>
+<span class="text-body-md font-medium">Reviews Given</span>
+</div>
+<span class="text-headline-sm font-headline-sm">48</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-elevated rounded-lg flex items-center justify-center text-warning">
+<span class="material-symbols-outlined">commit</span>
+</div>
+<span class="text-body-md font-medium">Commits Made</span>
+</div>
+<span class="text-headline-sm font-headline-sm">182</span>
+</div>
+</div>
+</div>
+<!-- Insights Section -->
+<div class="bg-surface-container-high p-6 rounded-xl border border-primary/20">
+<div class="flex items-center gap-2 mb-4 text-primary">
+<span class="material-symbols-outlined">insights</span>
+<h3 class="text-headline-sm font-headline-sm">Gargalos Identificados</h3>
+</div>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-1 text-sm">warning</span>
+<p class="text-body-md text-on-surface">Tempo de revisão em MRs alheios está 30% acima da média do time.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-warning mt-1 text-sm">info</span>
+<p class="text-body-md text-on-surface">Alta dependência técnica no repositório <code class="bg-surface-elevated px-1 rounded text-primary">checkout-service</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Recent Cards List: Google Sheets simulation -->
+<div class="bg-surface p-6 rounded-xl border border-surface-elevated overflow-hidden">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-headline-sm font-headline-sm">Recent Owned Cards</h3>
+<div class="flex items-center gap-2 text-text-secondary text-label-sm font-label-sm bg-surface-elevated px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm">database</span>
+                    Source: Google Sheets Sync
+                </div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-surface-elevated">
+<th class="pb-4 text-label-md font-label-md text-text-secondary uppercase tracking-widest px-4">codCard</th>
+<th class="pb-4 text-label-md font-label-md text-text-secondary uppercase tracking-widest px-4">Subject</th>
+<th class="pb-4 text-label-md font-label-md text-text-secondary uppercase tracking-widest px-4">Deadline</th>
+<th class="pb-4 text-label-md font-label-md text-text-secondary uppercase tracking-widest px-4">Execution Time</th>
+<th class="pb-4 text-label-md font-label-md text-text-secondary uppercase tracking-widest px-4">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-elevated">
+<tr class="hover:bg-surface-elevated transition-colors cursor-pointer group">
+<td class="py-4 px-4 font-label-md text-primary">FLOW-2491</td>
+<td class="py-4 px-4 text-body-md font-medium">Refactor Auth Middleware</td>
+<td class="py-4 px-4 text-body-md text-text-secondary">24 Abr, 2024</td>
+<td class="py-4 px-4 text-body-md">22h 15m</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-success/20 text-success text-[10px] font-bold uppercase rounded tracking-wider">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-elevated transition-colors cursor-pointer group">
+<td class="py-4 px-4 font-label-md text-primary">FLOW-2512</td>
+<td class="py-4 px-4 text-body-md font-medium">Implement Webhooks for Gitlab</td>
+<td class="py-4 px-4 text-body-md text-text-secondary">28 Abr, 2024</td>
+<td class="py-4 px-4 text-body-md">14h 40m</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-warning/20 text-warning text-[10px] font-bold uppercase rounded tracking-wider">In Progress</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-elevated transition-colors cursor-pointer group">
+<td class="py-4 px-4 font-label-md text-primary">FLOW-2405</td>
+<td class="py-4 px-4 text-body-md font-medium">Database Schema Migration v2</td>
+<td class="py-4 px-4 text-body-md text-text-secondary">15 Abr, 2024</td>
+<td class="py-4 px-4 text-body-md">45h 10m</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-success/20 text-success text-[10px] font-bold uppercase rounded tracking-wider">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-elevated transition-colors cursor-pointer group">
+<td class="py-4 px-4 font-label-md text-primary">FLOW-2601</td>
+<td class="py-4 px-4 text-body-md font-medium">Unit Testing: Billing Module</td>
+<td class="py-4 px-4 text-body-md text-text-secondary">02 Mai, 2024</td>
+<td class="py-4 px-4 text-body-md">08h 20m</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-primary/20 text-primary text-[10px] font-bold uppercase rounded tracking-wider">To Do</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-6 flex justify-center">
+<button class="text-label-md font-label-md text-text-secondary hover:text-primary transition-colors flex items-center gap-2">
+                    Ver histórico completo
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- FAB Suppression logic: No FAB on details/profile screens as per guidance -->
+<script>
+        // Micro-interactions
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mousedown', () => {
+                row.classList.add('scale-[0.99]');
+                row.classList.add('transition-transform');
+            });
+            row.addEventListener('mouseup', () => {
+                row.classList.remove('scale-[0.99]');
+            });
+        });
+
+        // Hover animation for the chart bars
+        const bars = document.querySelectorAll('.flex-1.bg-primary');
+        bars.forEach((bar, index) => {
+            bar.style.transition = `height 1s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.1}s`;
+            const finalHeight = bar.style.height;
+            bar.style.height = '0%';
+            setTimeout(() => {
+                bar.style.height = finalHeight;
+            }, 100);
+        });
+    </script>
+</body></html>

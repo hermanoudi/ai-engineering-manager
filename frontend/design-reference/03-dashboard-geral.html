@@ -1,0 +1,480 @@
+<!DOCTYPE html><html class="dark" lang="pt-br" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>FlowControl AI | Dashboard Geral</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#869585",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#881d28",
+                    "surface-bright": "#393939",
+                    "surface-container-highest": "#353534",
+                    "inverse-on-surface": "#313030",
+                    "on-primary-fixed-variant": "#005320",
+                    "surface-tint": "#53e076",
+                    "success": "#1ED760",
+                    "primary-container": "#1db954",
+                    "secondary-fixed-dim": "#c7c6c6",
+                    "on-surface": "#e5e2e1",
+                    "surface-elevated": "#282828",
+                    "on-primary-fixed": "#002108",
+                    "surface": "#181818",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-dim": "#131313",
+                    "surface-container": "#201f1f",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "primary-fixed": "#72fe8f",
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary": "#680114",
+                    "secondary-container": "#484949",
+                    "on-surface-variant": "#bccbb9",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#2f3131",
+                    "tertiary-container": "#ff767b",
+                    "inverse-primary": "#006e2d",
+                    "surface-variant": "#353534",
+                    "secondary-fixed": "#e3e2e2",
+                    "tertiary-fixed": "#ffdad9",
+                    "on-tertiary-container": "#730a1b",
+                    "on-secondary-fixed-variant": "#464747",
+                    "error": "#F15E6C",
+                    "text-primary": "#FFFFFF",
+                    "warning": "#FFA42B",
+                    "on-primary": "#003914",
+                    "primary-fixed-dim": "#53e076",
+                    "secondary": "#c7c6c6",
+                    "outline-variant": "#3d4a3d",
+                    "surface-container-lowest": "#0e0e0e",
+                    "text-secondary": "#B3B3B3",
+                    "background": "#121212",
+                    "tertiary": "#ffb3b3",
+                    "on-secondary-container": "#b8b8b8",
+                    "on-primary-container": "#004118",
+                    "on-tertiary-fixed": "#400009",
+                    "tertiary-fixed-dim": "#ffb3b3",
+                    "on-background": "#e5e2e1",
+                    "surface-container-high": "#2a2a2a",
+                    "on-error": "#690005",
+                    "primary": "#53e076"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "margin-desktop": "40px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["JetBrains Mono"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #121212;
+            color: #FFFFFF;
+            font-family: 'Hanken Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .bento-card {
+            background-color: #181818;
+            transition: background-color 0.2s ease;
+        }
+        .bento-card:hover {
+            background-color: #282828;
+        }
+        
+        .chart-bar {
+            transition: height 1s ease-in-out;
+        }
+
+        .active-nav-indicator {
+            border-left: 4px solid #53e076;
+            padding-left: 12px;
+        }
+    </style>
+</head>
+<body class="dark selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 top-0 h-full w-60 bg-surface dark:bg-surface flex flex-col h-screen py-margin-desktop z-50">
+<div class="px-6 mb-10">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary">FlowControl AI</h1>
+<p class="text-label-sm font-label-sm text-text-secondary mt-1">Engineering Insights</p>
+</div>
+<nav class="flex-1 space-y-2 px-2">
+<!-- Active Tab: Dashboard Geral -->
+<a class="flex items-center text-primary font-bold border-l-4 border-primary pl-3 py-3 scale-98 transition-transform bg-surface-elevated rounded-r-lg" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard Geral</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">person</span>
+<span class="text-label-md font-label-md">Perfil do Colaborador</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">settings_input_component</span>
+<span class="text-label-md font-label-md">Configurações de Ingestão</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">timeline</span>
+<span class="text-label-md font-label-md">Métricas de Fluxo</span>
+</a>
+</nav>
+<div class="px-2 mt-auto border-t border-surface-variant pt-6 space-y-2">
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+<span class="text-label-md font-label-md">Suporte</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">description</span>
+<span class="text-label-md font-label-md">Documentação</span>
+</a>
+<div class="flex items-center px-4 py-6 mt-4 bg-surface-container rounded-lg">
+<div class="w-10 h-10 rounded-full bg-surface-elevated flex items-center justify-center overflow-hidden mr-3">
+<img alt="Engineering Manager Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a senior engineering manager in his late 30s with a focused and analytical expression. He is wearing a dark, minimal sweater, standing against a blurred background of a modern high-tech office with cool blue and green ambient lighting. The style is sharp, clean, and corporate-tech, maintaining the dark mode aesthetic of the dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtk8LYflpHifucqvlDroYZv4XseKHoG48DwYlDBbLNXogoIq8DRNtRvyImgrCAEai5fFhzk-m7ci6nooox101980500NaOzoInT9XsaLu3HzqcF1Ncew14VDFbI4H__wfvriA7Pm1sNrSRoooB2r-nykJ7u_g97mXKV4A4Mrx7OJmIpFEmQ5Xun7NrpUZJMThXHXk-9FmaM3s7ghWFM-TI1SRNUvvbC26P97cKc7pAl0v5AzwnvLQRhxdKhzLwgOMdzHPV-0-03w">
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-label-md font-label-md text-text-primary truncate">Alex Rivera</p>
+<p class="text-label-sm font-label-sm text-text-secondary truncate">Engineering Manager</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 ml-60 w-[calc(100%-240px)] h-16 bg-surface dark:bg-surface flex justify-between items-center px-margin-desktop z-40">
+<div class="flex items-center space-x-4 bg-surface-elevated rounded-full px-4 py-1.5 w-96">
+<span class="material-symbols-outlined text-text-secondary">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md font-label-md w-full text-text-primary placeholder:text-text-secondary" placeholder="Pesquisar métricas ou squads..." type="text">
+</div>
+<div class="flex items-center space-x-2">
+<button class="hover:bg-surface-elevated rounded-full p-2 text-text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">sync</span>
+</button>
+<button class="hover:bg-surface-elevated rounded-full p-2 text-text-secondary hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="hover:bg-surface-elevated rounded-full p-2 text-text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-60 pt-24 px-margin-desktop pb-margin-desktop min-h-screen">
+<!-- Welcome Section -->
+<section class="mb-10">
+<h2 class="text-headline-lg font-headline-lg text-text-primary mb-2">Bem-vindo, Alex Rivera</h2>
+<p class="text-body-lg font-body-lg text-text-secondary">Aqui está o panorama atual do fluxo de engenharia para o <span class="text-primary font-bold">Squad Delta</span> e <span class="text-primary font-bold">Squad Omega</span>.</p>
+</section>
+<!-- High-Level KPIs -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-gutter">
+<div class="bento-card p-6 rounded-xl flex flex-col" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-md font-label-md text-text-secondary uppercase">Total Active Cards</span>
+<span class="material-symbols-outlined text-primary">view_kanban</span>
+</div>
+<div class="flex items-end space-x-2">
+<span class="text-display-lg font-display-lg leading-none">142</span>
+<span class="text-success text-label-md font-label-md mb-2 flex items-center">
+<span class="material-symbols-outlined text-sm">trending_up</span> 12%
+                    </span>
+</div>
+</div>
+<div class="bento-card p-6 rounded-xl flex flex-col" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-md font-label-md text-text-secondary uppercase">Avg Cycle Time</span>
+<span class="material-symbols-outlined text-primary">timer</span>
+</div>
+<div class="flex items-end space-x-2">
+<span class="text-display-lg font-display-lg leading-none">4.2d</span>
+<span class="text-success text-label-md font-label-md mb-2 flex items-center">
+<span class="material-symbols-outlined text-sm">trending_down</span> 0.8d
+                    </span>
+</div>
+</div>
+<div class="bento-card p-6 rounded-xl flex flex-col" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-md font-label-md text-text-secondary uppercase">MR Approval Rate</span>
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<div class="flex items-end space-x-2">
+<span class="text-display-lg font-display-lg leading-none">88%</span>
+<span class="text-warning text-label-md font-label-md mb-2 flex items-center">
+<span class="material-symbols-outlined text-sm">remove</span> 0%
+                    </span>
+</div>
+</div>
+<div class="bento-card p-6 rounded-xl flex flex-col" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-md font-label-md text-text-secondary uppercase">Commits (Weekly)</span>
+<span class="material-symbols-outlined text-primary">history_edu</span>
+</div>
+<div class="flex items-end space-x-2">
+<span class="text-display-lg font-display-lg leading-none">612</span>
+<span class="text-success text-label-md font-label-md mb-2 flex items-center">
+<span class="material-symbols-outlined text-sm">trending_up</span> 24%
+                    </span>
+</div>
+</div>
+</div>
+<!-- Charts Grid (Bento style) -->
+<div class="grid grid-cols-12 gap-gutter mb-gutter">
+<!-- Kanban Flow Chart -->
+<div class="col-span-12 lg:col-span-7 bento-card p-8 rounded-xl min-h-[400px] flex flex-col" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-text-primary">Kanban Flow</h3>
+<p class="text-label-sm font-label-sm text-text-secondary">Status distribution across active squads</p>
+</div>
+<div class="flex space-x-4">
+<div class="flex items-center space-x-2">
+<div class="w-3 h-3 rounded-full bg-surface-variant"></div>
+<span class="text-label-sm font-label-sm">Todo</span>
+</div>
+<div class="flex items-center space-x-2">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<span class="text-label-sm font-label-sm">Doing</span>
+</div>
+<div class="flex items-center space-x-2">
+<div class="w-3 h-3 rounded-full bg-success"></div>
+<span class="text-label-sm font-label-sm">Done</span>
+</div>
+</div>
+</div>
+<div class="flex-1 flex items-end justify-between space-x-6 px-4">
+<!-- Dynamic Bars Simulation -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full flex flex-col-reverse h-64 overflow-hidden rounded-t-lg">
+<div class="bg-success h-[40%] hover:brightness-110 transition-all cursor-pointer"></div>
+<div class="bg-primary-container h-[35%] hover:brightness-110 transition-all cursor-pointer"></div>
+<div class="bg-surface-variant h-[25%] hover:brightness-110 transition-all cursor-pointer"></div>
+</div>
+<span class="text-label-sm font-label-sm mt-4 text-text-secondary">Mon</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full flex flex-col-reverse h-64 overflow-hidden rounded-t-lg">
+<div class="bg-success h-[45%] hover:brightness-110 transition-all cursor-pointer"></div>
+<div class="bg-primary-container h-[40%] hover:brightness-110 transition-all cursor-pointer"></div>
+<div class="bg-surface-variant h-[15%] hover:brightness-110 transition-all cursor-pointer"></div>
+</div>
+<span class="text-label-sm font-label-sm mt-4 text-text-secondary">Tue</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full flex flex-col-reverse h-64 overflow-hidden rounded-t-lg">
+<div class="bg-success h-[35%] hover:brightness-110 transition-all cursor-pointer"></div>
+<div class="bg-primary-container h-[50%] hover:brightness-110 transition-all cursor-pointer"></div>
+<div class="bg-surface-variant h-[15%] hover:brightness-110 transition-all cursor-pointer"></div>
+</div>
+<span class="text-label-sm font-label-sm mt-4 text-text-secondary">Wed</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full flex flex-col-reverse h-64 overflow-hidden rounded-t-lg">
+<div class="bg-success h-[50%] hover:brightness-110 transition-all cursor-pointer"></div>
+<div class="bg-primary-container h-[30%] hover:brightness-110 transition-all cursor-pointer"></div>
+<div class="bg-surface-variant h-[20%] hover:brightness-110 transition-all cursor-pointer"></div>
+</div>
+<span class="text-label-sm font-label-sm mt-4 text-text-secondary">Thu</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full flex flex-col-reverse h-64 overflow-hidden rounded-t-lg">
+<div class="bg-success h-[60%] hover:brightness-110 transition-all cursor-pointer"></div>
+<div class="bg-primary-container h-[25%] hover:brightness-110 transition-all cursor-pointer"></div>
+<div class="bg-surface-variant h-[15%] hover:brightness-110 transition-all cursor-pointer"></div>
+</div>
+<span class="text-label-sm font-label-sm mt-4 text-text-secondary">Fri</span>
+</div>
+</div>
+</div>
+<!-- GitLab Activity Line Chart Placeholder -->
+<div class="col-span-12 lg:col-span-5 bento-card p-8 rounded-xl min-h-[400px] flex flex-col" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-text-primary">GitLab Activity</h3>
+<p class="text-label-sm font-label-sm text-text-secondary">Commits &amp; Merge Requests</p>
+</div>
+<button class="text-primary text-label-md font-label-md hover:underline transition-all">Export report</button>
+</div>
+<div class="flex-1 relative overflow-hidden bg-surface-dim rounded-lg border border-surface-variant flex items-center justify-center">
+<div class="absolute inset-0 opacity-10">
+<!-- Simulated Grid Lines -->
+<div class="h-full w-full grid grid-cols-6 grid-rows-6">
+<div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-b border-white"></div>
+<div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-b border-white"></div>
+<div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-r border-b border-white"></div><div class="border-b border-white"></div>
+</div>
+</div>
+<!-- Abstract Visualization Area -->
+<div class="z-10 w-full h-full p-4 flex items-end space-x-2">
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary h-[30%] rounded-sm"></div>
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary h-[45%] rounded-sm"></div>
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary h-[35%] rounded-sm"></div>
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary h-[60%] rounded-sm"></div>
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary h-[80%] rounded-sm"></div>
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary h-[50%] rounded-sm"></div>
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary h-[70%] rounded-sm"></div>
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary h-[40%] rounded-sm"></div>
+</div>
+<div class="absolute bottom-4 left-0 right-0 text-center text-label-sm font-label-sm text-text-secondary">
+                        Rhythm: Analytical, Rhythmic, and High-Performance
+                    </div>
+</div>
+</div>
+</div>
+<!-- Bottom Grid: Activity & Sync Widget -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Recent Activity List -->
+<div class="col-span-12 lg:col-span-8 bento-card p-8 rounded-xl h-fit" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-sm font-headline-sm text-text-primary">Recent GitLab Webhooks</h3>
+<div class="flex items-center text-label-sm font-label-sm text-text-secondary">
+<span class="w-2 h-2 bg-success rounded-full mr-2 animate-pulse"></span> Listening to main...
+                    </div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center p-4 bg-surface-dim rounded-lg border-l-2 border-primary hover:bg-surface-elevated transition-all">
+<div class="w-10 h-10 rounded-full bg-surface-elevated flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-primary">commit</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-body-md text-text-primary"><span class="font-bold">João P.</span> pushed 3 commits to <span class="bg-surface-variant px-1 rounded">repo-gateway-api</span></p>
+<p class="text-label-sm font-label-sm text-text-secondary mt-1">Refactor auth middleware to support OAuth2 scopes</p>
+</div>
+<span class="text-label-sm font-label-sm text-text-secondary">2m ago</span>
+</div>
+<div class="flex items-center p-4 bg-surface-dim rounded-lg border-l-2 border-warning hover:bg-surface-elevated transition-all">
+<div class="w-10 h-10 rounded-full bg-surface-elevated flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-warning">merge_type</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-body-md text-text-primary"><span class="font-bold">Maria Silva</span> opened a Merge Request in <span class="bg-surface-variant px-1 rounded">frontend-core</span></p>
+<p class="text-label-sm font-label-sm text-text-secondary mt-1">Fix: Responsive layout for mobile dashboard widgets</p>
+</div>
+<span class="text-label-sm font-label-sm text-text-secondary">14m ago</span>
+</div>
+<div class="flex items-center p-4 bg-surface-dim rounded-lg border-l-2 border-primary hover:bg-surface-elevated transition-all">
+<div class="w-10 h-10 rounded-full bg-surface-elevated flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-primary">commit</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-body-md text-text-primary"><span class="font-bold">Lucas Oliveira</span> pushed to branch <span class="text-primary">feature/sync-job</span></p>
+<p class="text-label-sm font-label-sm text-text-secondary mt-1">Add initial structure for Google Sheets sync adapter</p>
+</div>
+<span class="text-label-sm font-label-sm text-text-secondary">45m ago</span>
+</div>
+</div>
+</div>
+<!-- Kanban Sync Widget -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<div class="bento-card p-8 rounded-xl flex-1 flex flex-col items-center justify-center text-center">
+<div class="w-16 h-16 bg-surface-elevated rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-4xl">table_chart</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-text-primary mb-2">Kanban Sync</h3>
+<p class="text-body-md font-body-md text-text-secondary mb-6 px-4">Automatic sync between GitLab and Google Sheets central repository.</p>
+<div class="w-full bg-surface-dim rounded-lg p-4 mb-8 flex flex-col items-center border border-surface-variant">
+<span class="text-label-sm font-label-sm text-text-secondary uppercase mb-1">Status</span>
+<span class="text-success font-bold text-headline-sm">Operational</span>
+<span class="text-label-sm font-label-sm text-text-secondary mt-2">Last sync: <span class="text-text-primary">Today at 10:45 AM</span></span>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary-container font-bold rounded-full hover:brightness-110 active:scale-95 transition-all flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined">sync</span>
+<span class="">Sync Now</span>
+</button>
+</div>
+<!-- Quick Metric Card -->
+<div class="bento-card p-6 rounded-xl flex items-center space-x-4" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<div class="p-3 bg-primary-container/20 rounded-lg">
+<span class="material-symbols-outlined text-primary">speed</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-text-secondary">System Health</p>
+<p class="text-headline-sm font-headline-sm">99.9% <span class="text-success text-sm">+0.1</span></p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Background Decorative Shader (Simulated with CSS mesh) -->
+<div class="fixed inset-0 -z-10 opacity-30 pointer-events-none">
+<div class="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-primary-container/5 rounded-full blur-[100px]"></div>
+</div>
+<script>
+        // Micro-interactions and sync button simulation
+        document.querySelector('button.bg-primary').addEventListener('click', function() {
+            const btn = this;
+            const icon = btn.querySelector('.material-symbols-outlined');
+            const originalText = btn.querySelector('span:not(.material-symbols-outlined)').innerText;
+            
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            icon.classList.add('animate-spin');
+            btn.querySelector('span:not(.material-symbols-outlined)').innerText = 'Syncing...';
+            
+            setTimeout(() => {
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                icon.classList.remove('animate-spin');
+                btn.querySelector('span:not(.material-symbols-outlined)').innerText = 'Sync Completed!';
+                btn.classList.replace('bg-primary', 'bg-success');
+                
+                setTimeout(() => {
+                    btn.querySelector('span:not(.material-symbols-outlined)').innerText = originalText;
+                    btn.classList.replace('bg-success', 'bg-primary');
+                }, 2000);
+            }, 3000);
+        });
+
+        // Simple Hover Interaction for Charts
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+
+
+</body></html>

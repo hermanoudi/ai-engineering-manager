@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowControl AI - Squad Alpha</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#1a1c1c",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-tertiary-container": "#730a1b",
+                    "on-secondary-container": "#b8b8b8",
+                    "on-background": "#e5e2e1",
+                    "secondary-fixed": "#e3e2e2",
+                    "inverse-primary": "#006e2d",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container": "#201f1f",
+                    "tertiary": "#ffb3b3",
+                    "text-primary": "#FFFFFF",
+                    "secondary": "#c7c6c6",
+                    "on-error": "#690005",
+                    "on-primary-container": "#004118",
+                    "on-tertiary-fixed": "#400009",
+                    "surface": "#181818",
+                    "secondary-container": "#484949",
+                    "surface-variant": "#353534",
+                    "on-surface-variant": "#bccbb9",
+                    "on-primary-fixed": "#002108",
+                    "on-error-container": "#ffdad6",
+                    "surface-elevated": "#282828",
+                    "on-primary-fixed-variant": "#005320",
+                    "outline": "#869585",
+                    "warning": "#FFA42B",
+                    "tertiary-fixed": "#ffdad9",
+                    "on-secondary-fixed-variant": "#464747",
+                    "text-secondary": "#B3B3B3",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#72fe8f",
+                    "surface-container-low": "#1c1b1b",
+                    "tertiary-fixed-dim": "#ffb3b3",
+                    "on-secondary": "#2f3131",
+                    "primary": "#53e076",
+                    "inverse-on-surface": "#313030",
+                    "surface-tint": "#53e076",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-dim": "#131313",
+                    "tertiary-container": "#ff767b",
+                    "on-surface": "#e5e2e1",
+                    "error": "#F15E6C",
+                    "secondary-fixed-dim": "#c7c6c6",
+                    "on-tertiary": "#680114",
+                    "on-primary": "#003914",
+                    "primary-fixed-dim": "#53e076",
+                    "background": "#121212",
+                    "surface-container-highest": "#353534",
+                    "success": "#1ED760",
+                    "surface-bright": "#393939",
+                    "outline-variant": "#3d4a3d",
+                    "on-tertiary-fixed-variant": "#881d28",
+                    "primary-container": "#1db954"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "40px",
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #121212;
+            color: #e5e2e1;
+            font-family: 'Hanken Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(24, 24, 24, 0.8);
+            backdrop-filter: blur(12px);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .glow-green {
+            box-shadow: 0 0 20px rgba(30, 215, 96, 0.15);
+        }
+    </style>
+</head>
+<body class="flex bg-background min-h-screen">
+<!-- SideNavBar Anchor -->
+<aside class="fixed left-0 top-0 h-full w-60 bg-surface flex flex-col py-margin-desktop z-50">
+<div class="px-6 mb-10">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">FlowControl AI</h1>
+<p class="text-label-sm font-label-sm text-text-secondary mt-1">Engineering Insights</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center text-primary font-bold border-l-4 border-primary pl-3 py-3 transition-all duration-200 hover:bg-surface-elevated scale-98" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard Geral</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 transition-colors duration-200 hover:bg-surface-elevated" href="#">
+<span class="material-symbols-outlined mr-3">person</span>
+<span class="text-label-md font-label-md">Perfil do Colaborador</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 transition-colors duration-200 hover:bg-surface-elevated" href="#">
+<span class="material-symbols-outlined mr-3">settings_input_component</span>
+<span class="text-label-md font-label-md">Configurações de Ingestão</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 transition-colors duration-200 hover:bg-surface-elevated" href="#">
+<span class="material-symbols-outlined mr-3">timeline</span>
+<span class="text-label-md font-label-md">Métricas de Fluxo</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-1">
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-2 transition-colors duration-200 rounded-lg hover:bg-surface-elevated" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+<span class="text-label-md font-label-md">Suporte</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary pl-4 py-2 transition-colors duration-200 rounded-lg hover:bg-surface-elevated" href="#">
+<span class="material-symbols-outlined mr-3">description</span>
+<span class="text-label-md font-label-md">Documentação</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-60 flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar Anchor -->
+<header class="flex justify-between items-center h-16 px-margin-desktop bg-surface sticky top-0 z-40">
+<div class="flex items-center bg-surface-elevated px-4 py-2 rounded-full w-96">
+<span class="material-symbols-outlined text-text-secondary text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md text-text-primary placeholder:text-text-secondary w-full ml-2" placeholder="Buscar membros ou métricas..." type="text"/>
+</div>
+<div class="flex items-center space-gap-4 space-x-2">
+<button class="hover:bg-surface-elevated rounded-full p-2 transition-all opacity-80">
+<span class="material-symbols-outlined text-text-primary">sync</span>
+</button>
+<button class="hover:bg-surface-elevated rounded-full p-2 transition-all opacity-80 relative">
+<span class="material-symbols-outlined text-text-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<div class="h-8 w-px bg-surface-elevated mx-2"></div>
+<div class="flex items-center space-x-3 ml-2 group cursor-pointer">
+<img alt="Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="Close-up portrait of a professional engineering manager with a focused expression, set in a modern office with soft bokeh lighting. The style is cinematic and high-contrast, matching a dark-mode tech aesthetic with subtle green and gray tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmoGpQlbRBNon_mTZH-U7yU-kIUgn3kx-Iuad062camu0BMSpwC0e2E5kQXe_AAOeJmXv0pTxB4nfcDdBhC7jp3-GK3LhVp29wcNNMl9r6ViEuX66W5Q-E358Xo6Nqe-ISyrXK8xi5kR3J8pv9a4E7DA9rGVEMcWOvvOClAiKjcMBW8EzKa3TjScwPlzjMLeQfmEEHHcm93GOTlSiUHpnM9ucK_5LrNekakS3jC_67gkha5lpGtse2hL7RxmT9n7x_RDK5nm9NHg"/>
+<span class="text-label-md font-label-md text-text-primary">Engineering Manager</span>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-margin-desktop space-y-10 max-w-container-max mx-auto w-full">
+<!-- Squad Header & Macro Metrics -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+<div>
+<nav class="flex items-center space-x-2 text-label-sm text-text-secondary mb-2">
+<span>Squads</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary">Squad Alpha</span>
+</nav>
+<h2 class="text-display-lg font-display-lg text-text-primary">Squad Alpha</h2>
+<p class="text-body-lg text-text-secondary max-w-2xl">Responsável pela evolução do core engine e serviços de processamento em tempo real. Foco em estabilidade e performance.</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface p-4 rounded-xl border border-surface-elevated min-w-[140px] glow-green">
+<p class="text-label-sm text-text-secondary mb-1">Velocity</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-headline-md font-headline-md text-primary">48.5</span>
+<span class="text-label-sm text-success">+12%</span>
+</div>
+</div>
+<div class="bg-surface p-4 rounded-xl border border-surface-elevated min-w-[140px]">
+<p class="text-label-sm text-text-secondary mb-1">Health Score</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-headline-md font-headline-md text-text-primary">94</span>
+<span class="text-label-sm text-text-secondary">/100</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Members Grid (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Member Card: Gabriel Silva -->
+<div class="bg-surface border border-surface-elevated rounded-xl p-6 hover:bg-surface-elevated transition-all duration-300 group flex flex-col justify-between">
+<div class="flex justify-between items-start mb-6">
+<div class="relative">
+<img alt="Gabriel Silva" class="w-16 h-16 rounded-full border-2 border-primary grayscale group-hover:grayscale-0 transition-all" data-alt="A professional headshot of a software developer with glasses, looking directly at the camera with a slight smile. The lighting is moody and dramatic with cold blue and green highlights, fitting a high-tech dark interface. Background is dark and minimalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEHMi6JOGp3KXLXhgXt1hHJg63Fc-Fdxuqasv0TwgwDQ9gr97dzSg67tlKUOJffI8xmF4jL_isqDVPnunXWeok3gTx2vnMzxcThWOlCk4lIv4iANxdlE0arno7sbvV0JoqD2c09xvSE9ixZLfDGPJxkeXZrzmwtERVfmUruzb4PMqVdjcQHzSXVoIavjzeZOQCSZuTfXrz6hzELA0lPD5cbjCMIykULffArl-Bnt6obTG6XVrg1IjPJ_U2rZsktEAQIkOVwXCsHg"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-success rounded-full border-2 border-surface"></div>
+</div>
+<div class="bg-surface-container-high px-3 py-1 rounded-full">
+<span class="text-label-sm text-primary">Tech Lead</span>
+</div>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-text-primary mb-1">Gabriel Silva</h3>
+<p class="text-body-md text-text-secondary mb-4">Especialista em Distributed Systems &amp; Rust. Liderando migração para gRPC.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">Rust</span>
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">Kubernetes</span>
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">Kafka</span>
+</div>
+</div>
+<button class="w-full bg-transparent border border-outline hover:border-primary hover:text-primary py-3 rounded-full text-label-md font-label-md transition-all flex items-center justify-center group-hover:bg-primary group-hover:text-black">
+                        Ver Perfil Completo
+                        <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Member Card: Maria Silva -->
+<div class="bg-surface border border-surface-elevated rounded-xl p-6 hover:bg-surface-elevated transition-all duration-300 group flex flex-col justify-between">
+<div class="flex justify-between items-start mb-6">
+<div class="relative">
+<img alt="Maria Silva" class="w-16 h-16 rounded-full border-2 border-primary grayscale group-hover:grayscale-0 transition-all" data-alt="A close-up portrait of a female software engineer in a modern tech workspace. She has a professional and confident expression. The lighting uses soft pink and green tones against a dark, industrial office background, maintaining a high-performance analytical mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJwuRNwiSLXPSgvOqKkU4D5mOrMu2D38uiLvNnsk5Cxj1GIC_CM_OevaaxRvjuZuRP-XOvIIbxrCqbRAP1C34yNDfMIICGfWurFz8S10dzpAC9JRu8zRmx1zemfSpPhopYxm4izTntKAH18cSBgg-9C4mWrp884GehZGt_rNiKukeuKdYdgFC9XnOXH69EtDwq-Vl-zsKnKiqweoEBfNDg-TUxh8qgRJk72oQGmKOtEAChqVqvzTA8z1rFB27agrzTlkeRqcyqqg"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-success rounded-full border-2 border-surface"></div>
+</div>
+<div class="bg-surface-container-high px-3 py-1 rounded-full">
+<span class="text-label-sm text-primary">Senior Frontend</span>
+</div>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-text-primary mb-1">Maria Silva</h3>
+<p class="text-body-md text-text-secondary mb-4">Focada em Design Systems e Performance Web. Autora do novo CLI interno.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">React</span>
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">TypeScript</span>
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">Tailwind</span>
+</div>
+</div>
+<button class="w-full bg-transparent border border-outline hover:border-primary hover:text-primary py-3 rounded-full text-label-md font-label-md transition-all flex items-center justify-center group-hover:bg-primary group-hover:text-black">
+                        Ver Perfil Completo
+                        <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Member Card: Lucas Oliveira -->
+<div class="bg-surface border border-surface-elevated rounded-xl p-6 hover:bg-surface-elevated transition-all duration-300 group flex flex-col justify-between">
+<div class="flex justify-between items-start mb-6">
+<div class="relative">
+<img alt="Lucas Oliveira" class="w-16 h-16 rounded-full border-2 border-primary grayscale group-hover:grayscale-0 transition-all" data-alt="A sharp, professional headshot of a male developer with a focused look, wearing modern glasses. The environment is a dimly lit high-tech lab with subtle green server lights in the background. The visual style is crisp and analytical, echoing the 'flow state' brand personality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBED0hkWT0nnKBQVTfO3kmoKPe7iSfnEWQeTuBvcSxqCkMlzJOvehg6Z8ogOXwaArptNXzsI-Tr3whnCZ3WCGHdnmRFyY-DryeBYhiOwA8k28jhnthQjDF17tBZLn7V__OGe3f6IBIP9BpSxyU4DbltGovH335VqVc_eAaRiQix_ptvqArvaevf1WJa9BCa9fDnY6_pDIz-_H1FE3UhjAO7FEb3FBYeuZtW302BjE6ZrPThW4tZf33On2gCFYR6q4R2IeCnPCGflg"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-warning rounded-full border-2 border-surface"></div>
+</div>
+<div class="bg-surface-container-high px-3 py-1 rounded-full">
+<span class="text-label-sm text-primary">Backend Engineer</span>
+</div>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-text-primary mb-1">Lucas Oliveira</h3>
+<p class="text-body-md text-text-secondary mb-4">Responsável pelas APIs de integração e segurança de dados em trânsito.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">Go</span>
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">Postgres</span>
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">Auth0</span>
+</div>
+</div>
+<button class="w-full bg-transparent border border-outline hover:border-primary hover:text-primary py-3 rounded-full text-label-md font-label-md transition-all flex items-center justify-center group-hover:bg-primary group-hover:text-black">
+                        Ver Perfil Completo
+                        <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Member Card: Ana Costa -->
+<div class="bg-surface border border-surface-elevated rounded-xl p-6 hover:bg-surface-elevated transition-all duration-300 group flex flex-col justify-between">
+<div class="flex justify-between items-start mb-6">
+<div class="relative">
+<img alt="Ana Costa" class="w-16 h-16 rounded-full border-2 border-primary grayscale group-hover:grayscale-0 transition-all" data-alt="A portrait of a confident female project manager in a tech setting. She is smiling professionally. The lighting is bright yet focused, with a deep black background and subtle green lighting accents. The overall look is clean, modern, and high-performance corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3ptK7SfXSeM8U6YW2hRcSnyDpYoKoWRD4PaMzfVy-8Ch-oAW892n6CqYYv9d5tRbDHFRR1uw78PeGj3PDfLOxcirRaTCs2cavbje3Zyu4bTe-TCLK-6jX9SLNS9SDPrBPs8irqZ7KIhZ3ATVuJBGgYHE0FZNh4FrK6-O6YzhFOAviJONmFPuCz1AKAr4Ea0TNLhvNo18GnAxGAVDkDoer4EQ4JT3udQti6XM7X6szeaDCHw-xwnHtDoDFGQdf9s00oR0qkl7UHA"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-success rounded-full border-2 border-surface"></div>
+</div>
+<div class="bg-surface-container-high px-3 py-1 rounded-full">
+<span class="text-label-sm text-primary">SRE</span>
+</div>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-text-primary mb-1">Ana Costa</h3>
+<p class="text-body-md text-text-secondary mb-4">Garantindo uptime de 99.99% e automação de deploys em multi-cloud.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">Terraform</span>
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">GCP</span>
+<span class="bg-surface-elevated text-label-sm px-2 py-1 rounded text-text-secondary">Prometheus</span>
+</div>
+</div>
+<button class="w-full bg-transparent border border-outline hover:border-primary hover:text-primary py-3 rounded-full text-label-md font-label-md transition-all flex items-center justify-center group-hover:bg-primary group-hover:text-black">
+                        Ver Perfil Completo
+                        <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Add New Member Placeholder -->
+<div class="bg-transparent border-2 border-dashed border-surface-elevated rounded-xl p-6 hover:border-primary hover:bg-surface-container transition-all duration-300 flex flex-col items-center justify-center text-center group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-elevated flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-black transition-colors">
+<span class="material-symbols-outlined">add</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-text-secondary mb-1">Adicionar Membro</h3>
+<p class="text-label-md text-text-secondary/50">Expandir a Squad Alpha</p>
+</div>
+</section>
+<!-- Active Sprint Summary (Asymmetric Layout) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter pt-10">
+<div class="lg:col-span-8 bg-surface-container rounded-2xl p-8 border border-surface-elevated">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-headline-md font-headline-md text-text-primary">Sprint Atual #42</h3>
+<p class="text-label-md text-text-secondary">Finaliza em 3 dias</p>
+</div>
+<div class="flex -space-x-3">
+<img class="w-8 h-8 rounded-full border-2 border-surface" data-alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJTwlIgQnnNSy2Ql_qO4BiURhtwHaPX_-MoWwip15SgLvcqTidjIV8dL4vh1q0Ermwx-gPoKbyVBiPrXtVUzUxFsv8PnPBca5H9dAk1Yk8Y7T4gdq0nsnQ8tM3JMp5xNJO2eP_YB6yUhzCy97V4YhixB6s0ZpUpRWMHFslJFpKhGmNJFASFFsagI54uv4gRkLCLQjJik9R4XY3WTHzHlEVOpSpK91LErAEmiUoBKW0HspWWam61i-peGGvtiT-6MGPufXApJneAQ"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface" data-alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGDz_qjIROr2j-UAyj75dTsURNWXl_lXkznXEah46ubGxRKc1U-sZ92bH7_Ulx8NCnJl7m5HIKBcBjhalXBnuMys6HyaZ6apr9N0nxWNe_3xuww-Ra-lo96ILW85KLyiM-T4nXXmR4PrsNOmFRAyVIQN3zhgPi-0UZnbf8SZd7qTXwWD7FAcgQXyrWCBNp5kn5hojM0aSLVbAtHnJjT8Rn_S2j4-49apZD4sYtaBYpyH3tc13cqkl_tk078LXq5s0BpfAkCmZOhw"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface" data-alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcxWRhIohhQiJTnh-PiyppuBQxg2RX-Q14fmjN_ewnGllPN338ZWt9jE8o5I7FqiRK_3cIU12A7W2gdi9-VluGYmjFBF16PF2dNZQ5lN563BqxboioFDeSY5P9o5pGfRRwumCXbiO8Mk_e8yNpqf_EiE88unxRwCYaJKh__CoXA6uWI5B8J79PF52wGZDNJ4VRpmDMkSx3Pwy4QuPcziKaFNjNv9uKtBW8NNEH8D-M7yaG84eEyKYkaknwRmDZJW1gyfvJRYaS7A"/>
+<div class="w-8 h-8 rounded-full bg-surface-elevated border-2 border-surface flex items-center justify-center text-label-sm">+2</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<span class="text-body-md text-text-primary">Progresso Global</span>
+<span class="text-label-md font-label-md text-primary">78%</span>
+</div>
+<div class="h-2 w-full bg-surface-elevated rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 78%"></div>
+</div>
+<div class="grid grid-cols-3 gap-4 pt-4">
+<div class="text-center">
+<p class="text-display-lg font-display-lg text-text-primary leading-tight">12</p>
+<p class="text-label-sm text-text-secondary uppercase tracking-widest">Done</p>
+</div>
+<div class="text-center">
+<p class="text-display-lg font-display-lg text-text-primary leading-tight">4</p>
+<p class="text-label-sm text-text-secondary uppercase tracking-widest">In Progress</p>
+</div>
+<div class="text-center">
+<p class="text-display-lg font-display-lg text-error leading-tight">1</p>
+<p class="text-label-sm text-text-secondary uppercase tracking-widest">Blocked</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 space-y-gutter">
+<div class="bg-primary p-6 rounded-2xl flex flex-col justify-between h-full">
+<span class="material-symbols-outlined text-black text-4xl mb-4">bolt</span>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-black mb-2">High Efficiency</h4>
+<p class="text-body-md text-on-primary-container">Esta squad está operando 15% acima da média da empresa este mês. Mantenha o ritmo!</p>
+</div>
+<a class="mt-6 flex items-center text-black font-bold text-label-md group" href="#">
+                            Ver Relatório de Eficiência
+                            <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">trending_up</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+        // Micro-interactions and hover effects
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Search Bar Focus Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        const searchContainer = searchInput.parentElement;
+        
+        searchInput.addEventListener('focus', () => {
+            searchContainer.classList.add('ring-1', 'ring-primary');
+        });
+        
+        searchInput.addEventListener('blur', () => {
+            searchContainer.classList.remove('ring-1', 'ring-primary');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Login | FlowControl AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#1a1c1c",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-tertiary-container": "#730a1b",
+                      "on-secondary-container": "#b8b8b8",
+                      "on-background": "#e5e2e1",
+                      "secondary-fixed": "#e3e2e2",
+                      "inverse-primary": "#006e2d",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-container": "#201f1f",
+                      "tertiary": "#ffb3b3",
+                      "text-primary": "#FFFFFF",
+                      "secondary": "#c7c6c6",
+                      "on-error": "#690005",
+                      "on-primary-container": "#004118",
+                      "on-tertiary-fixed": "#400009",
+                      "surface": "#181818",
+                      "secondary-container": "#484949",
+                      "surface-variant": "#353534",
+                      "on-surface-variant": "#bccbb9",
+                      "on-primary-fixed": "#002108",
+                      "on-error-container": "#ffdad6",
+                      "surface-elevated": "#282828",
+                      "on-primary-fixed-variant": "#005320",
+                      "outline": "#869585",
+                      "warning": "#FFA42B",
+                      "tertiary-fixed": "#ffdad9",
+                      "on-secondary-fixed-variant": "#464747",
+                      "text-secondary": "#B3B3B3",
+                      "error-container": "#93000a",
+                      "primary-fixed": "#72fe8f",
+                      "surface-container-low": "#1c1b1b",
+                      "tertiary-fixed-dim": "#ffb3b3",
+                      "on-secondary": "#2f3131",
+                      "primary": "#53e076",
+                      "inverse-on-surface": "#313030",
+                      "surface-tint": "#53e076",
+                      "surface-container-high": "#2a2a2a",
+                      "surface-dim": "#131313",
+                      "tertiary-container": "#ff767b",
+                      "on-surface": "#e5e2e1",
+                      "error": "#F15E6C",
+                      "secondary-fixed-dim": "#c7c6c6",
+                      "on-tertiary": "#680114",
+                      "on-primary": "#003914",
+                      "primary-fixed-dim": "#53e076",
+                      "background": "#121212",
+                      "surface-container-highest": "#353534",
+                      "success": "#1ED760",
+                      "surface-bright": "#393939",
+                      "outline-variant": "#3d4a3d",
+                      "on-tertiary-fixed-variant": "#881d28",
+                      "primary-container": "#1db954"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "40px",
+                      "base": "8px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Hanken Grotesk"],
+                      "label-md": ["JetBrains Mono"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-sm": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "headline-md": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #121212;
+            color: #e5e2e1;
+            overflow: hidden;
+        }
+
+        .login-card {
+            background: linear-gradient(145deg, #181818, #131313);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .flow-input {
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .flow-input:focus {
+            border-color: #1DB954 !material;
+            outline: none;
+            background-color: #2a2a2a;
+        }
+
+        /* Ambient subtle pulse for the primary button */
+        @keyframes subtle-glow {
+            0% { box-shadow: 0 0 0 0 rgba(29, 185, 84, 0.2); }
+            70% { box-shadow: 0 0 0 10px rgba(29, 185, 84, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(29, 185, 84, 0); }
+        }
+        .animate-glow {
+            animation: subtle-glow 3s infinite;
+        }
+
+        /* Material Symbols handling */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-margin-mobile md:p-margin-desktop">
+<!-- Subtle Background Atmosphere -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden">
+<div class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px]" style="transform: translate(27.5859px, 5.88867px);"></div>
+<div class="absolute -bottom-[10%] -right-[10%] w-[30%] h-[30%] rounded-full bg-success/5 blur-[100px]" style="transform: translate(-18.3906px, -3.92578px);"></div>
+</div>
+<!-- Main Container -->
+<main class="w-full max-w-[420px] z-10">
+<!-- Brand Identity -->
+<div class="flex flex-col items-center mb-10 text-center">
+<div class="w-14 h-14 bg-surface-elevated rounded-xl flex items-center justify-center mb-6 border border-outline-variant/30 group hover:border-primary/50 transition-colors duration-500">
+<span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight mb-2">FlowControl AI</h1>
+<p class="font-body-md text-body-md text-text-secondary">Engineering Insights Platform</p>
+</div>
+<!-- Login Form Card -->
+<section class="login-card p-8 md:p-10 rounded-xl border border-outline-variant/20">
+<h2 class="font-headline-sm text-headline-sm text-text-primary mb-8">Entrar</h2>
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-text-secondary uppercase tracking-widest" for="email">E-mail</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary text-[20px]">mail</span>
+<input class="flow-input w-full bg-surface-elevated border border-transparent rounded-lg py-3.5 pl-12 pr-4 text-text-primary font-body-md placeholder:text-text-secondary/40 focus:ring-0" id="email" placeholder="seu@email.com" required="" type="email">
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block font-label-md text-label-md text-text-secondary uppercase tracking-widest" for="password">Senha</label>
+<a class="font-label-sm text-label-sm text-primary hover:underline transition-all" href="#">Esqueceu?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary text-[20px]">lock</span>
+<input class="flow-input w-full bg-surface-elevated border border-transparent rounded-lg py-3.5 pl-12 pr-4 text-text-primary font-body-md placeholder:text-text-secondary/40 focus:ring-0" id="password" placeholder="••••••••" required="" type="password">
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center space-x-3 pt-2">
+<div class="relative flex items-center">
+<input class="w-5 h-5 bg-surface-elevated border-outline-variant/30 rounded focus:ring-0 text-primary checked:bg-primary transition-all cursor-pointer" id="remember" type="checkbox">
+</div>
+<label class="font-body-md text-body-md text-text-secondary cursor-pointer hover:text-text-primary transition-colors" for="remember">Lembrar de mim</label>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary hover:bg-success text-on-secondary-fixed font-headline-sm text-[16px] py-4 rounded-full transition-all duration-300 transform active:scale-[0.98] mt-4 flex items-center justify-center space-x-2 animate-glow" type="submit">
+<span class="">Acessar Painel</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<!-- Social/Extra Options -->
+<div class="mt-8 pt-8 border-t border-outline-variant/10">
+<div class="flex items-center justify-center space-x-1 font-body-md text-body-md text-text-secondary">
+<span class="">Novo por aqui?</span>
+<a class="text-primary font-semibold hover:underline" href="#">Criar conta</a>
+</div>
+</div>
+</section>
+<!-- Footer Footer -->
+<footer class="mt-12 text-center">
+<div class="flex justify-center space-x-6 mb-4">
+<a class="text-text-secondary hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+</a>
+<a class="text-text-secondary hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</a>
+</div>
+<p class="font-label-sm text-label-sm text-text-secondary/40 tracking-wider">
+                © 2024 FLOWCONTROL AI. SISTEMA DE ALTA PERFORMANCE.
+            </p>
+</footer>
+</main>
+<script>
+        // Micro-interaction: Input field focus effects
+        const inputs = document.querySelectorAll('.flow-input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('.material-symbols-outlined').style.color = '#1DB954';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('.material-symbols-outlined').style.color = '#B3B3B3';
+            });
+        });
+
+        // Subtle parallax mouse movement for atmosphere
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            const ambientGlows = document.querySelectorAll('.fixed > div');
+            ambientGlows[0].style.transform = `translate(${x * 30}px, ${y * 30}px)`;
+            ambientGlows[1].style.transform = `translate(${-x * 20}px, ${-y * 20}px)`;
+        });
+    </script>
+
+
+
+
+</body></html>

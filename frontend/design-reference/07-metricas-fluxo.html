@@ -1,0 +1,506 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#869585",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#881d28",
+                    "surface-bright": "#393939",
+                    "surface-container-highest": "#353534",
+                    "inverse-on-surface": "#313030",
+                    "on-primary-fixed-variant": "#005320",
+                    "surface-tint": "#53e076",
+                    "success": "#1ED760",
+                    "primary-container": "#1db954",
+                    "secondary-fixed-dim": "#c7c6c6",
+                    "on-surface": "#e5e2e1",
+                    "surface-elevated": "#282828",
+                    "on-primary-fixed": "#002108",
+                    "surface": "#181818",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-dim": "#131313",
+                    "surface-container": "#201f1f",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "primary-fixed": "#72fe8f",
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary": "#680114",
+                    "secondary-container": "#484949",
+                    "on-surface-variant": "#bccbb9",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#2f3131",
+                    "tertiary-container": "#ff767b",
+                    "inverse-primary": "#006e2d",
+                    "surface-variant": "#353534",
+                    "secondary-fixed": "#e3e2e2",
+                    "tertiary-fixed": "#ffdad9",
+                    "on-tertiary-container": "#730a1b",
+                    "on-secondary-fixed-variant": "#464747",
+                    "error": "#F15E6C",
+                    "text-primary": "#FFFFFF",
+                    "warning": "#FFA42B",
+                    "on-primary": "#003914",
+                    "primary-fixed-dim": "#53e076",
+                    "secondary": "#c7c6c6",
+                    "outline-variant": "#3d4a3d",
+                    "surface-container-lowest": "#0e0e0e",
+                    "text-secondary": "#B3B3B3",
+                    "background": "#121212",
+                    "tertiary": "#ffb3b3",
+                    "on-secondary-container": "#b8b8b8",
+                    "on-primary-container": "#004118",
+                    "on-tertiary-fixed": "#400009",
+                    "tertiary-fixed-dim": "#ffb3b3",
+                    "on-background": "#e5e2e1",
+                    "surface-container-high": "#2a2a2a",
+                    "on-error": "#690005",
+                    "primary": "#53e076"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "margin-desktop": "40px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["JetBrains Mono"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #121212;
+            color: #e5e2e1;
+            font-family: 'Hanken Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #181818; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #282828; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #53e076; }
+        
+        /* CFD Gradient Layers */
+        .cfd-done { fill: rgba(30, 215, 96, 0.4); }
+        .cfd-doing { fill: rgba(30, 215, 96, 0.2); }
+        .cfd-todo { fill: rgba(255, 255, 255, 0.05); }
+
+        .hover-elevate { transition: transform 0.2s ease, background-color 0.2s ease; }
+        .hover-elevate:hover { transform: translateY(-2px); background-color: #282828; }
+    </style>
+</head>
+<body class="dark selection:bg-primary selection:text-on-primary">
+<!-- Global Navigation Shell -->
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-60 bg-surface dark:bg-surface flex flex-col h-screen py-margin-desktop z-50">
+<div class="px-6 mb-10">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary">FlowControl AI</h1>
+<p class="text-label-sm font-label-sm text-text-secondary mt-1">Engineering Insights</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="">Dashboard Geral</span>
+</a>
+<a class="flex items-center gap-3 text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="">Perfil do Colaborador</span>
+</a>
+<a class="flex items-center gap-3 text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span class="">Configurações de Ingestão</span>
+</a>
+<a class="flex items-center gap-3 text-primary font-bold border-l-4 border-primary pl-3 py-3 bg-surface-elevated transition-transform scale-98" href="#">
+<span class="material-symbols-outlined">timeline</span>
+<span class="">Métricas de Fluxo</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-surface-variant pt-6 space-y-1">
+<a class="flex items-center gap-3 text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="">Suporte</span>
+</a>
+<a class="flex items-center gap-3 text-text-secondary font-label-md hover:text-text-primary pl-4 py-3 hover:bg-surface-elevated transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="">Documentação</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-16 px-margin-desktop bg-surface dark:bg-surface flex justify-between items-center z-40 ml-60 w-[calc(100%-240px)]">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-sm">search</span>
+<input class="w-full bg-surface-elevated border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-1 focus:ring-primary text-text-primary placeholder:text-text-secondary" placeholder="Pesquisar métricas ou squads..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="hover:bg-surface-elevated rounded-full p-2 text-text-secondary transition-colors hover:text-primary active:opacity-80">
+<span class="material-symbols-outlined">sync</span>
+</button>
+<button class="hover:bg-surface-elevated rounded-full p-2 text-text-secondary relative transition-colors hover:text-primary active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:bg-surface-elevated rounded-full p-2 text-text-secondary transition-colors hover:text-primary active:opacity-80">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-60 pt-24 px-margin-desktop pb-margin-desktop min-h-screen">
+<!-- Filter Header -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-text-primary">Métricas de Fluxo</h2>
+<p class="text-body-md text-text-secondary">Deep dive into team efficiency and delivery health.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex bg-surface-container rounded-lg p-1">
+<button class="px-4 py-1.5 rounded-md bg-surface-elevated text-primary text-label-md font-bold">Últimos 30 dias</button>
+<button class="px-4 py-1.5 rounded-md text-text-secondary text-label-md hover:text-text-primary transition-colors">Trimestre</button>
+<button class="px-4 py-1.5 rounded-md text-text-secondary text-label-md hover:text-text-primary transition-colors">Ano</button>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-elevated border border-outline-variant rounded-lg pl-4 pr-10 py-2 text-label-md text-text-primary focus:ring-primary focus:border-primary">
+<option>Todos os Squads</option>
+<option>Squad Alpha (Core)</option>
+<option>Squad Beta (Mobile)</option>
+<option>Squad Gamma (AI Platform)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary">expand_more</span>
+</div>
+<button class="bg-primary text-on-primary font-bold py-2 px-6 rounded-full text-label-md hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                    Filtros Avançados
+                </button>
+</div>
+</section>
+<!-- KPI Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-8">
+<div class="bg-surface p-6 rounded-xl hover-elevate shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="text-text-secondary text-label-md uppercase tracking-wider">Avg Lead Time</span>
+<span class="text-success text-label-sm font-bold bg-success/10 px-2 py-0.5 rounded">-12%</span>
+</div>
+<div class="text-display-lg font-display-lg text-text-primary leading-tight">6.4d</div>
+<p class="text-label-sm text-text-secondary mt-2">vs 7.2d no período anterior</p>
+</div>
+<div class="bg-surface p-6 rounded-xl hover-elevate shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="text-text-secondary text-label-md uppercase tracking-wider">Cycle Time (85th)</span>
+<span class="text-warning text-label-sm font-bold bg-warning/10 px-2 py-0.5 rounded">+4%</span>
+</div>
+<div class="text-display-lg font-display-lg text-text-primary leading-tight">4.2d</div>
+<p class="text-label-sm text-text-secondary mt-2">Estabilidade moderada</p>
+</div>
+<div class="bg-surface p-6 rounded-xl hover-elevate shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="text-text-secondary text-label-md uppercase tracking-wider">Throughput</span>
+<span class="text-success text-label-sm font-bold bg-success/10 px-2 py-0.5 rounded">↑ 42</span>
+</div>
+<div class="text-display-lg font-display-lg text-text-primary leading-tight">148</div>
+<p class="text-label-sm text-text-secondary mt-2">Tarefas entregues no mês</p>
+</div>
+<div class="bg-surface p-6 rounded-xl hover-elevate shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="text-text-secondary text-label-md uppercase tracking-wider">WIP Avg</span>
+<span class="text-text-secondary text-label-sm font-bold bg-white/10 px-2 py-0.5 rounded">Stable</span>
+</div>
+<div class="text-display-lg font-display-lg text-text-primary leading-tight">24</div>
+<p class="text-label-sm text-text-secondary mt-2">Conforme limites estabelecidos</p>
+</div>
+</section>
+<!-- Main Data Visualizations (Bento Grid Style) -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Cumulative Flow Diagram (CFD) -->
+<div class="col-span-12 lg:col-span-8 bg-surface p-6 rounded-xl min-h-[450px] flex flex-col shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">stacked_line_chart</span>
+<h3 class="text-headline-sm font-headline-sm">Cumulative Flow Diagram (CFD)</h3>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-label-sm text-text-secondary">Done</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary/40"></span>
+<span class="text-label-sm text-text-secondary">Doing</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-surface-variant"></span>
+<span class="text-label-sm text-text-secondary">To Do</span>
+</div>
+</div>
+</div>
+<div class="flex-1 relative bg-surface-container-lowest rounded-lg border border-outline-variant/30 overflow-hidden group">
+<!-- SVG Chart Logic Mock -->
+<svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 800 300">
+<!-- Defs for subtle glow -->
+<defs>
+<linearGradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(30, 215, 96, 0.4);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:rgba(30, 215, 96, 0);stop-opacity:1"></stop>
+</linearGradient>
+</defs>
+<!-- Area: Todo -->
+<path d="M0,50 L100,60 L200,45 L300,55 L400,40 L500,50 L600,42 L700,48 L800,35 V300 H0 Z" fill="#282828" opacity="0.3"></path>
+<!-- Area: Doing -->
+<path d="M0,150 L100,140 L200,160 L300,135 L400,145 L500,120 L600,130 L700,110 L800,115 V300 H0 Z" fill="url(#grad1)" opacity="0.5"></path>
+<!-- Area: Done -->
+<path d="M0,280 L100,270 L200,265 L300,250 L400,230 L500,210 L600,180 L700,160 L800,140 V300 H0 Z" fill="#1DB954"></path>
+<!-- Grid Lines -->
+<line stroke="#333" stroke-dasharray="4" x1="0" x2="800" y1="50" y2="50"></line>
+<line stroke="#333" stroke-dasharray="4" x1="0" x2="800" y1="150" y2="150"></line>
+<line stroke="#333" stroke-dasharray="4" x1="0" x2="800" y1="250" y2="250"></line>
+</svg>
+<!-- Chart Overlay Details on Hover (Interactive feel) -->
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/20 backdrop-blur-[1px] pointer-events-none">
+<div class="bg-surface-elevated p-3 rounded shadow-xl border border-primary/20">
+<p class="text-label-md text-primary font-bold">Semana 12/05 - 19/05</p>
+<p class="text-body-md text-text-primary">Gap em Doing reduzido em 15%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Lead Time Distribution (Histogram) -->
+<div class="col-span-12 lg:col-span-4 bg-surface p-6 rounded-xl shadow-sm flex flex-col">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">bar_chart</span>
+<h3 class="text-headline-sm font-headline-sm">Lead Time Dist.</h3>
+</div>
+<div class="flex-1 flex items-end justify-between gap-1 h-64 mb-4">
+<!-- Histogram Bars -->
+<div class="bg-surface-variant w-full h-[10%] rounded-t-sm hover:bg-primary transition-colors cursor-help" title="1-2 dias: 4 items"></div>
+<div class="bg-surface-variant w-full h-[25%] rounded-t-sm hover:bg-primary transition-colors cursor-help" title="3-4 dias: 12 items"></div>
+<div class="bg-primary w-full h-[85%] rounded-t-sm hover:bg-success transition-colors cursor-help" title="5-6 dias: 38 items"></div>
+<div class="bg-primary/60 w-full h-[45%] rounded-t-sm hover:bg-primary transition-colors cursor-help" title="7-8 dias: 20 items"></div>
+<div class="bg-surface-variant w-full h-[15%] rounded-t-sm hover:bg-primary transition-colors cursor-help" title="9-10 dias: 7 items"></div>
+<div class="bg-surface-variant w-full h-[5%] rounded-t-sm hover:bg-primary transition-colors cursor-help" title="11-12 dias: 2 items"></div>
+<div class="bg-error/40 w-full h-[8%] rounded-t-sm hover:bg-error transition-colors cursor-help" title="13+ dias: 3 items"></div>
+</div>
+<div class="flex justify-between text-label-sm text-text-secondary border-t border-surface-variant pt-4">
+<span class="">1d</span>
+<span class="">7d</span>
+<span class="">14d+</span>
+</div>
+<div class="mt-4 p-4 bg-surface-container rounded-lg border-l-4 border-success">
+<p class="text-body-md text-text-primary italic">"85% de probabilidade de entrega em até 7.5 dias."</p>
+</div>
+</div>
+<!-- Cycle Time Scatterplot -->
+<div class="col-span-12 bg-surface p-6 rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">bubble_chart</span>
+<h3 class="text-headline-sm font-headline-sm">Cycle Time Scatterplot</h3>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-label-sm text-text-secondary">Percentis:</span>
+<div class="flex items-center gap-4 text-label-sm">
+<span class="text-success">50th: 3.2d</span>
+<span class="text-warning">85th: 6.8d</span>
+<span class="text-error">95th: 11.4d</span>
+</div>
+</div>
+</div>
+<div class="relative h-[300px] border-l border-b border-surface-variant overflow-hidden">
+<!-- Scatterplot Points (Randomly placed for demo) -->
+<div class="absolute w-2 h-2 bg-primary rounded-full blur-[1px] opacity-80" style="bottom: 20%; left: 5%;"></div>
+<div class="absolute w-2 h-2 bg-primary rounded-full blur-[1px] opacity-80" style="bottom: 15%; left: 12%;"></div>
+<div class="absolute w-2 h-2 bg-primary rounded-full blur-[1px] opacity-80" style="bottom: 25%; left: 18%;"></div>
+<div class="absolute w-3 h-3 bg-primary rounded-full blur-[1px] opacity-60" style="bottom: 40%; left: 25%;"></div>
+<div class="absolute w-2 h-2 bg-primary rounded-full blur-[1px] opacity-80" style="bottom: 10%; left: 30%;"></div>
+<div class="absolute w-3 h-3 bg-primary rounded-full blur-[1px] opacity-100 border border-white" style="bottom: 65%; left: 45%;"></div> <!-- Outlier -->
+<div class="absolute w-2 h-2 bg-primary rounded-full blur-[1px] opacity-80" style="bottom: 30%; left: 55%;"></div>
+<div class="absolute w-2 h-2 bg-primary rounded-full blur-[1px] opacity-80" style="bottom: 22%; left: 65%;"></div>
+<div class="absolute w-4 h-4 bg-error/40 rounded-full blur-[1px]" style="bottom: 85%; left: 75%;"></div> <!-- Massive outlier -->
+<div class="absolute w-2 h-2 bg-primary rounded-full blur-[1px] opacity-80" style="bottom: 18%; left: 88%;"></div>
+<div class="absolute w-2 h-2 bg-primary rounded-full blur-[1px] opacity-80" style="bottom: 28%; left: 95%;"></div>
+<!-- Percentile Lines -->
+<div class="absolute bottom-[35%] w-full h-[1px] bg-success/20 border-t border-dashed border-success z-10 flex justify-end pr-2">
+<span class="text-[10px] text-success -mt-4 uppercase font-bold">50th Percentile</span>
+</div>
+<div class="absolute bottom-[70%] w-full h-[1px] bg-warning/20 border-t border-dashed border-warning z-10 flex justify-end pr-2">
+<span class="text-[10px] text-warning -mt-4 uppercase font-bold">85th Percentile</span>
+</div>
+<!-- Axis Labels -->
+<div class="absolute left-1 top-2 text-[10px] text-text-secondary transform -rotate-90 origin-left">DIAS (Cycle Time)</div>
+<div class="absolute right-2 bottom-1 text-[10px] text-text-secondary">HISTÓRICO DE ENTREGA (Jan - Mar)</div>
+</div>
+</div>
+<!-- Team Efficiency / Blockers Table -->
+<div class="col-span-12 bg-surface rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-surface-variant flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm">Detalhamento de Fluxo por Squad</h3>
+<button class="text-primary text-label-md hover:underline">Ver relatório completo</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-text-secondary text-label-sm uppercase tracking-wider">
+<th class="px-6 py-4 font-bold">Squad</th>
+<th class="px-6 py-4 font-bold">Delivery Efficiency</th>
+<th class="px-6 py-4 font-bold">WIP Limit Status</th>
+<th class="px-6 py-4 font-bold">Lead Time</th>
+<th class="px-6 py-4 font-bold">Current Blockers</th>
+</tr>
+</thead>
+<tbody class="text-body-md">
+<tr class="border-b border-surface-elevated hover:bg-surface-elevated transition-colors">
+<td class="px-6 py-4 font-bold text-text-primary">Squad Alpha (Core)</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 82%;"></div>
+</div>
+<span class="">82%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-success/10 text-success text-[10px] px-2 py-1 rounded font-bold uppercase">Healthy</span>
+</td>
+<td class="px-6 py-4">5.2d</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[18px]">lock</span>
+<span class="text-text-secondary">1 Task (API-442)</span>
+</td>
+</tr>
+<tr class="border-b border-surface-elevated hover:bg-surface-elevated transition-colors">
+<td class="px-6 py-4 font-bold text-text-primary">Squad Beta (Mobile)</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 65%;"></div>
+</div>
+<span class="">65%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-warning/10 text-warning text-[10px] px-2 py-1 rounded font-bold uppercase">Critical</span>
+</td>
+<td class="px-6 py-4">8.4d</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-warning text-[18px]">warning</span>
+<span class="text-text-secondary">Waiting for Review</span>
+</td>
+</tr>
+<tr class="border-b border-surface-elevated hover:bg-surface-elevated transition-colors">
+<td class="px-6 py-4 font-bold text-text-primary">Squad Gamma (AI Platform)</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 91%;"></div>
+</div>
+<span class="">91%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-success/10 text-success text-[10px] px-2 py-1 rounded font-bold uppercase">Optimal</span>
+</td>
+<td class="px-6 py-4">4.1d</td>
+<td class="px-6 py-4 text-text-secondary">None</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Flow State Context Footer -->
+<footer class="mt-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
+<div class="bg-surface-container-high p-8 rounded-2xl relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="text-headline-sm font-headline-sm text-text-primary mb-2">Insight de IA</h4>
+<p class="text-body-md text-text-secondary leading-relaxed">
+                        Detectamos uma correlação entre o aumento no Lead Time do Squad Beta e a redução do tempo de foco coletivo. Sugerimos revisar a carga de reuniões entre 10h e 12h.
+                    </p>
+<button class="mt-4 text-primary font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Aplicar Estratégia de Deep Work <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Abstract UI element decoration -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/20">
+<p class="text-label-sm text-text-secondary uppercase mb-1">Total Throughput</p>
+<p class="text-headline-md font-headline-md text-text-primary">1,402</p>
+<p class="text-label-sm text-success mt-1">↑ 8% vs Last Quarter</p>
+</div>
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/20">
+<p class="text-label-sm text-text-secondary uppercase mb-1">Flow Efficiency</p>
+<p class="text-headline-md font-headline-md text-text-primary">76.4%</p>
+<p class="text-label-sm text-text-secondary mt-1">Health target: 80%</p>
+</div>
+</div>
+</footer>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.hover-elevate').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.transform = 'scale(1.2)';
+            });
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple smooth scroll or filter trigger placeholder
+        const filterButtons = document.querySelectorAll('button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.classList.contains('text-text-secondary')) {
+                   // Visual feedback for tab switching
+                   this.parentElement.querySelectorAll('button').forEach(b => {
+                       b.classList.remove('bg-surface-elevated', 'text-primary', 'font-bold');
+                       b.classList.add('text-text-secondary');
+                   });
+                   this.classList.remove('text-text-secondary');
+                   this.classList.add('bg-surface-elevated', 'text-primary', 'font-bold');
+                }
+            });
+        });
+    </script>
+
+
+</body></html>

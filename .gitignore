@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Env / secrets
+.env
+*.local
+service-account.json
+
+# IDE
+.idea/
+.vscode/
+
+# Playwright / tests
+.playwright-mcp/
+screenshot-*.png
+
+# Claude Code
+.claude/

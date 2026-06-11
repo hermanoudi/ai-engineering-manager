@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Design system FlowControl AI (Stitch project 445948886498413713) */
+@theme {
+  --color-background: #121212;
+  --color-surface: #181818;
+  --color-surface-dim: #131313;
+  --color-surface-elevated: #282828;
+  --color-surface-bright: #393939;
+  --color-primary: #1db954;
+  --color-primary-bright: #53e076;
+  --color-on-primary: #003914;
+  --color-success: #1ed760;
+  --color-warning: #ffa42b;
+  --color-error: #f15e6c;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b3b3b3;
+  --color-outline: #869585;
+  --color-outline-variant: #3d4a3d;
+
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-card: 0.5rem;
+}
+
+body {
+  @apply bg-background text-text-primary font-sans antialiased;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Labels técnicos em JetBrains Mono com tracking de 5% (regra do design system) */
+.tech-label {
+  @apply font-mono text-xs font-medium uppercase tracking-[0.05em] text-text-secondary;
+}

@@ -1,0 +1,419 @@
+<!DOCTYPE html><html class="dark" lang="pt-br"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>FlowControl AI - Dashboard Geral</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#1a1c1c",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-tertiary-container": "#730a1b",
+                      "on-secondary-container": "#b8b8b8",
+                      "on-background": "#e5e2e1",
+                      "secondary-fixed": "#e3e2e2",
+                      "inverse-primary": "#006e2d",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-container": "#201f1f",
+                      "tertiary": "#ffb3b3",
+                      "text-primary": "#FFFFFF",
+                      "secondary": "#c7c6c6",
+                      "on-error": "#690005",
+                      "on-primary-container": "#004118",
+                      "on-tertiary-fixed": "#400009",
+                      "surface": "#181818",
+                      "secondary-container": "#484949",
+                      "surface-variant": "#353534",
+                      "on-surface-variant": "#bccbb9",
+                      "on-primary-fixed": "#002108",
+                      "on-error-container": "#ffdad6",
+                      "surface-elevated": "#282828",
+                      "on-primary-fixed-variant": "#005320",
+                      "outline": "#869585",
+                      "warning": "#FFA42B",
+                      "tertiary-fixed": "#ffdad9",
+                      "on-secondary-fixed-variant": "#464747",
+                      "text-secondary": "#B3B3B3",
+                      "error-container": "#93000a",
+                      "primary-fixed": "#72fe8f",
+                      "surface-container-low": "#1c1b1b",
+                      "tertiary-fixed-dim": "#ffb3b3",
+                      "on-secondary": "#2f3131",
+                      "primary": "#53e076",
+                      "inverse-on-surface": "#313030",
+                      "surface-tint": "#53e076",
+                      "surface-container-high": "#2a2a2a",
+                      "surface-dim": "#131313",
+                      "tertiary-container": "#ff767b",
+                      "on-surface": "#e5e2e1",
+                      "error": "#F15E6C",
+                      "secondary-fixed-dim": "#c7c6c6",
+                      "on-tertiary": "#680114",
+                      "on-primary": "#003914",
+                      "primary-fixed-dim": "#53e076",
+                      "background": "#121212",
+                      "surface-container-highest": "#353534",
+                      "success": "#1ED760",
+                      "surface-bright": "#393939",
+                      "outline-variant": "#3d4a3d",
+                      "on-tertiary-fixed-variant": "#881d28",
+                      "primary-container": "#1db954"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "40px",
+                      "base": "8px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Hanken Grotesk"],
+                      "label-md": ["JetBrains Mono"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-sm": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "headline-md": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #121212;
+            color: #e5e2e1;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .spotify-card:hover .play-button {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden">
+<!-- SideNavBar (Authority Source: JSON) -->
+<nav class="fixed left-0 top-0 h-full w-60 bg-surface dark:bg-surface flex flex-col h-screen py-margin-desktop z-50">
+<div class="px-6 mb-10">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary">FlowControl AI</h1>
+<p class="text-label-sm font-label-sm text-text-secondary mt-1">Engineering Insights</p>
+</div>
+<div class="flex-grow space-y-2">
+<!-- Dashboard Geral - Active State -->
+<a class="flex items-center text-primary font-bold border-l-4 border-primary pl-3 py-2 transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard Geral</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary hover:bg-surface-elevated transition-colors duration-200 pl-4 py-2" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Perfil do Colaborador</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary hover:bg-surface-elevated transition-colors duration-200 pl-4 py-2" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="settings_input_component">settings_input_component</span>
+<span class="text-label-md font-label-md">Configurações de Ingestão</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary hover:bg-surface-elevated transition-colors duration-200 pl-4 py-2" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="timeline">timeline</span>
+<span class="text-label-md font-label-md">Métricas de Fluxo</span>
+</a>
+</div>
+<div class="mt-auto border-t border-surface-elevated pt-6 space-y-2">
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary hover:bg-surface-elevated transition-colors duration-200 pl-4 py-2" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="help">help</span>
+<span class="text-label-md font-label-md">Suporte</span>
+</a>
+<a class="flex items-center text-text-secondary font-label-md hover:text-text-primary hover:bg-surface-elevated transition-colors duration-200 pl-4 py-2" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="description">description</span>
+<span class="text-label-md font-label-md">Documentação</span>
+</a>
+<div class="px-4 mt-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-elevated flex items-center justify-center overflow-hidden">
+<img alt="Engineering Manager Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi7BbwfNmW-NPpJJNl40zFn56xElhzc7n8HXdOVfHZD_ODt9mSCziXSOB25a8MOEgE5rjwGP6KU1WrAF3kXsNQf6-5GWH_0fbHWotv69Qgg1lpwxC5Rge-iqCiRVUgE6YlwWpORtCktZfbTyO0EhHL5DZENTny85pLlARajL6aFS-jZafNBsC5_Cg6QWfzxhOxQAJmF7SO3nehJiGICFFyV3ok7TZxQcb4p1KM3cDQa62uDCSfEjXpz2H2Srxm5pQl0tmTghJP6Q">
+</div>
+<div class="flex flex-col">
+<span class="text-label-md font-bold">Manager Alpha</span>
+<span class="text-[10px] text-text-secondary uppercase tracking-wider">Engineering Lead</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-60 h-screen flex flex-col bg-background relative overflow-hidden">
+<!-- TopNavBar (Authority Source: JSON) -->
+<header class="flex justify-between items-center h-16 px-margin-desktop bg-surface dark:bg-surface sticky top-0 z-40">
+<div class="flex items-center flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-lg" data-icon="search">search</span>
+<input class="w-full bg-surface-elevated border-none rounded-full py-2 pl-10 pr-4 text-body-md focus:ring-1 focus:ring-primary transition-all placeholder:text-text-secondary" placeholder="O que você quer analisar?" type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-elevated rounded-full p-2 text-text-secondary transition-colors" title="Sync">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+</button>
+<button class="hover:bg-surface-elevated rounded-full p-2 text-text-secondary transition-colors relative" title="Notifications">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<button class="hover:bg-surface-elevated rounded-full p-2 text-text-secondary transition-colors" title="Account">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Canvas Area -->
+<div class="flex-grow overflow-y-auto custom-scrollbar p-margin-desktop">
+<!-- Hero Gradient Area -->
+<section class="mb-10 rounded-xl overflow-hidden relative p-8 h-64 flex flex-col justify-end">
+
+<div class="relative z-10">
+<p class="text-label-md font-bold text-primary uppercase tracking-[0.2em] mb-2">Workspace Principal</p>
+<h2 class="font-display-lg text-display-lg text-white mb-4">Seus Squads</h2>
+<div class="flex gap-4">
+<button class="bg-primary hover:bg-success text-on-primary-container px-6 py-2 rounded-full font-bold transition-all transform active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                            Iniciar Sprint Review
+                        </button>
+<button class="bg-transparent border border-outline hover:border-white text-white px-6 py-2 rounded-full font-bold transition-all transform active:scale-95">
+                            Visualizar Roadmap
+                        </button>
+</div>
+</div>
+</section>
+<!-- Squads Grid (Spotify-like) -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md">Squads Ativos</h3>
+<a class="text-label-md font-bold text-text-secondary hover:underline uppercase tracking-wider" href="#">Ver todos</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-gutter">
+<!-- Card: Squad Alpha -->
+<div class="spotify-card bg-surface hover:bg-surface-elevated p-4 rounded-lg transition-all duration-300 group cursor-pointer relative">
+<div class="aspect-square w-full rounded-md mb-4 relative overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="Modern high-tech workspace for a core engineering team, featuring multiple monitors displaying complex code architectures, vibrant Spotify-green ambient lighting, and a focused atmosphere. The style is sleek corporate digital with sharp focus and professional depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpBkOZEty2SMfQCvbW6bh6FUgzTMdrCRSs7wSRqTXOHfoFxgUcdQUT0LrIfeTifYOI4bDK9K4cEsVF6OdtNpBGtCoPFEHCs0zHvUjz1Jma3pVVpuSXEK8nCOeUMRGClGzQI6aFoTsrNY4In9fTDJxk-OzzxBTf11ZNd4kUvz7wLOVVAy0e1JOfYyG9U5hvkKSdDsAXhfATL92te1L3YqIL95HlUL4zQth-KMtotVGN4sZlS4vt0dyRtvkeB4w5A-Ao1Bp0yZKXqw">
+<div class="play-button absolute bottom-2 right-2 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg opacity-0 translate-y-2 transition-all duration-300 hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-black" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary mb-1 truncate">Squad Alpha (Core)</h4>
+<p class="text-body-md text-text-secondary mb-3">8 Membros • Backend infra</p>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-label-sm uppercase text-text-secondary">Eficiência</span>
+<span class="text-success font-bold">94.2%</span>
+</div>
+<div class="w-12 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-success w-[94%]"></div>
+</div>
+</div>
+</div>
+<!-- Card: Squad Beta -->
+<div class="spotify-card bg-surface hover:bg-surface-elevated p-4 rounded-lg transition-all duration-300 group cursor-pointer relative">
+<div class="aspect-square w-full rounded-md mb-4 relative overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="Digital mobile interface development scene with devices showing vibrant app layouts, cool blue and green neon accents on dark gray surfaces, and a high-tech rhythmic feel. Professional engineering environment with cinematic depth of field and clean lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ5roTLhC5-P925t8VcAE87zCIApdAa_JQA1i1KY-LAsPqaYjIhwsolpC-M6IT0wICcosMQGLTw2hGClNGn0XAk2tyr9x9oYfkK0Cvpxoc9ICEYbNbe2gWLIWLMRoxd88MApDo4JLnckcdRz2YW2TZYm3oUcndcF_AlNAlqfSe53p_ZrIB9wgN3NbtYzcICdufnbyznkEsJF3Dlt2L4NeLlGn1qFZWCxzkdvIuWJuuDbNPCplWkQYG8WQ6mWbwibqzdz2TzvKqrg">
+<div class="play-button absolute bottom-2 right-2 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg opacity-0 translate-y-2 transition-all duration-300 hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-black" data-icon="speed" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary mb-1 truncate">Squad Beta (Mobile)</h4>
+<p class="text-body-md text-text-secondary mb-3">6 Membros • iOS/Android</p>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-label-sm uppercase text-text-secondary">Eficiência</span>
+<span class="text-warning font-bold">82.5%</span>
+</div>
+<div class="w-12 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-warning w-[82%]"></div>
+</div>
+</div>
+</div>
+<!-- Card: Squad Gamma -->
+<div class="spotify-card bg-surface hover:bg-surface-elevated p-4 rounded-lg transition-all duration-300 group cursor-pointer relative">
+<div class="aspect-square w-full rounded-md mb-4 relative overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="Abstract representation of artificial intelligence as glowing neural network nodes in vibrant emerald green and dark charcoal tones. Sophisticated high-tech aesthetic, mathematical precision, and a deep immersive dark mode feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgvhQlRhvid0PnlhmUBrMIQhBtnxTEnp1kjItFCWwAo1l_0cvqi5LUUTPmY2z3_8BdF10eTowmgOwc1-zVolpt78hy7R_ocp7Oj_g2FoDejub6joNvk0HtXqD9mBL8KFd7jFE7jNx19KvcuqOFNg9lq7H0AAmHfgTXOlrZUi-d2FQ-v96A6ar09Q_Tu8gEIRbtF4UZ_Z2Ud2ivDseO5QyFt_ZN8taStG79YOMV6dIi4TS9iR0YeZTJyQvpF4XzYPvk0JuElNXyEg">
+<div class="play-button absolute bottom-2 right-2 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg opacity-0 translate-y-2 transition-all duration-300 hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-black" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary mb-1 truncate">Squad Gamma (AI Platform)</h4>
+<p class="text-body-md text-text-secondary mb-3">12 Membros • Machine Learning</p>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-label-sm uppercase text-text-secondary">Eficiência</span>
+<span class="text-success font-bold">98.1%</span>
+</div>
+<div class="w-12 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-success w-[98%]"></div>
+</div>
+</div>
+</div>
+<!-- Card: Squad Delta -->
+<div class="spotify-card bg-surface hover:bg-surface-elevated p-4 rounded-lg transition-all duration-300 group cursor-pointer relative">
+<div class="aspect-square w-full rounded-md mb-4 relative overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="Close-up of a high-end server rack with blinking green and blue LEDs, representing security and network infrastructure. Dark atmospheric lighting, high-tech industrial design, sharp technical details, and a sense of power and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaV1MB3FZBVi-AZBDaK82shuLO6ZiWbQrez_fdE0DQo8OCqm4kfUyubb650Mweg5z_GN1BV7WJZVByzTIZBgPrVBniWUxur4_Jqn9wWQMSMR4qzJHC-9wWlvg2LD-cp5IJ5i0Sx7XSx7V75uwAldeItl4MKhAZrVKeNKx9cucZX6o2dauLOw7Zxm9D1s3MaNUBEHMpys2qwBf-qXXWonfgzHSJx-aB2eoPiaFuGz69HVv0GfVOMsGWcv0iqzudrjUvm63nKj0SWA">
+<div class="play-button absolute bottom-2 right-2 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg opacity-0 translate-y-2 transition-all duration-300 hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-black" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary mb-1 truncate">Squad Delta (SecOps)</h4>
+<p class="text-body-md text-text-secondary mb-3">4 Membros • Compliance</p>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-label-sm uppercase text-text-secondary">Eficiência</span>
+<span class="text-success font-bold">91.0%</span>
+</div>
+<div class="w-12 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-success w-[91%]"></div>
+</div>
+</div>
+</div>
+<!-- Card: Squad Sigma -->
+<div class="spotify-card bg-surface hover:bg-surface-elevated p-4 rounded-lg transition-all duration-300 group cursor-pointer relative">
+<div class="aspect-square w-full rounded-md mb-4 relative overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="Minimalist design studio with a focus on UI/UX, featuring high-resolution displays showing sleek dark mode interfaces. High-key soft studio lighting with vibrant green accents. Modern corporate high-tech edge aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDVujgF-HO-Qi02R3OFkdWgJtuHGhVxuyf6rJ1S7y4G9E864vjQU-fW3fwYqAPkXjDggM95x5D5Abr2PDB9FBXMmLWGjOdul2nzdJdYszlNqmjBEtD8kjRKHvZXeCa0MjXxlEHKHKSHWWJfY8hL9Wl3BPmU6kAEZ3w9CIpig29VCiwWbmx7jG9E9DpL2pXcAGSedhnkLiLabKR6mb_-iIypqM3KGXcXCOoQBk1Pbf5tf-ynPidIruiSMk16Z7s9pDcp_k0BhGKVA">
+<div class="play-button absolute bottom-2 right-2 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg opacity-0 translate-y-2 transition-all duration-300 hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-black" data-icon="palette" style="font-variation-settings: 'FILL' 1;">palette</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary mb-1 truncate">Squad Sigma (UI/UX)</h4>
+<p class="text-body-md text-text-secondary mb-3">5 Membros • Design System</p>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-label-sm uppercase text-text-secondary">Eficiência</span>
+<span class="text-error font-bold">64.8%</span>
+</div>
+<div class="w-12 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error w-[64%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Secondary Metrics Row -->
+<section class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface p-6 rounded-xl border border-surface-elevated hover:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="bolt">bolt</span>
+<h5 class="text-label-md font-bold uppercase tracking-widest text-text-secondary">Throughput Semanal</h5>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-4xl">412</span>
+<span class="text-success text-label-md font-bold">+12%</span>
+</div>
+</div>
+<div class="bg-surface p-6 rounded-xl border border-surface-elevated hover:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-warning group-hover:scale-110 transition-transform" data-icon="timer">timer</span>
+<h5 class="text-label-md font-bold uppercase tracking-widest text-text-secondary">Lead Time Médio</h5>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-4xl">4.2d</span>
+<span class="text-error text-label-md font-bold">+0.5d</span>
+</div>
+</div>
+<div class="bg-surface p-6 rounded-xl border border-surface-elevated hover:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-success group-hover:scale-110 transition-transform" data-icon="bug_report">bug_report</span>
+<h5 class="text-label-md font-bold uppercase tracking-widest text-text-secondary">Qualidade (Bug Rate)</h5>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-4xl">1.8%</span>
+<span class="text-success text-label-md font-bold">-0.4%</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Sticky Bottom Bar (Summary) -->
+<footer class="h-20 bg-surface-container-low border-t border-surface-elevated px-margin-desktop flex items-center justify-between z-40">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-elevated flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<div>
+<p class="text-label-sm uppercase text-text-secondary">Visão Consolidada</p>
+<p class="text-label-md font-bold">5 Squads Ativos • 35 Desenvolvedores</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="hidden lg:flex flex-col items-end">
+<p class="text-label-sm uppercase text-text-secondary">Meta do Trimestre</p>
+<div class="flex items-center gap-3">
+<div class="w-48 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[72%] shadow-[0_0_10px_#53e076]"></div>
+</div>
+<span class="text-label-md font-bold">72%</span>
+</div>
+</div>
+<button class="bg-white text-black px-8 py-3 rounded-full font-bold hover:scale-105 active:scale-95 transition-all shadow-xl">
+                    Exportar Relatório
+                </button>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions for the cards
+        document.querySelectorAll('.spotify-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-105');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-105');
+        });
+    </script>
+
+
+
+
+</body></html>
