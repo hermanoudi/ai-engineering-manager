@@ -19,7 +19,7 @@ EXPECTED_COLUMNS = [
 ]
 
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-_TRUTHY = {"true", "sim", "yes", "1", "x"}
+_TRUTHY = {"true", "sim", "yes", "1", "x", "finalizado"}
 _DATE_FORMATS = ["%Y-%m-%d", "%d/%m/%Y", "%Y-%m-%dT%H:%M:%S", "%d/%m/%Y %H:%M:%S"]
 
 
@@ -55,9 +55,12 @@ def parse_rows(rows: list[list[str]]) -> list[KanbanCard]:
     """Parseia as linhas da planilha (primeira linha = cabeçalho).
 
     Regras do PRD:
-    - linha inteira vazia encerra a iteração;
+    - linha inteira vazia é ignorada (a API do Sheets já omite as linhas
+      vazias do final, então não há risco de varrer o grid inteiro);
     - executionTime inválido vira 0 com warning;
-    - e-mail inválido/ausente mantém o card só nas métricas macro (email vazio).
+    - e-mail inválido/ausente mantém o card só nas métricas macro (email vazio);
+    - card só é considerado finalizado quando `finished` tem valor truthy
+      (ex.: "FINALIZADO", "TRUE") E `doneDate` está preenchida com data válida.
     """
     if not rows:
         return []
@@ -74,7 +77,7 @@ def parse_rows(rows: list[list[str]]) -> list[KanbanCard]:
     cards: list[KanbanCard] = []
     for row in rows[1:]:
         if not any(str(value).strip() for value in row):
-            break
+            continue
 
         cod_card = cell(row, "codCard")
         if not cod_card:
@@ -86,6 +89,11 @@ def parse_rows(rows: list[list[str]]) -> list[KanbanCard]:
             log.warning("kanban_parser_invalid_email", cod_card=cod_card, email=email)
             email = ""
 
+        done_date = _parse_date(cell(row, "doneDate"))
+        finished = cell(row, "finished").lower() in _TRUTHY and done_date is not None
+        if cell(row, "finished").lower() in _TRUTHY and done_date is None:
+            log.warning("kanban_parser_finished_sem_done_date", cod_card=cod_card)
+
         cards.append(
             KanbanCard(
                 cod_card=cod_card,
@@ -94,8 +102,8 @@ def parse_rows(rows: list[list[str]]) -> list[KanbanCard]:
                 owner=cell(row, "owner"),
                 email=email,
                 deadline=_parse_date(cell(row, "deadline")),
-                finished=cell(row, "finished").lower() in _TRUTHY,
-                done_date=_parse_date(cell(row, "doneDate")),
+                finished=finished,
+                done_date=done_date,
                 execution_time=_parse_execution_time(cell(row, "executionTime"), cod_card),
             )
         )

@@ -40,6 +40,8 @@ services:
       MONGO_URI: mongodb://mongodb:27017
       RABBITMQ_URI: amqp://guest:guest@rabbitmq:5672/
       REDIS_URI: redis://redis:6379/0
+    volumes:
+      - ./secrets:/secrets:ro
     ports:
       - "8001:8000"
     depends_on:

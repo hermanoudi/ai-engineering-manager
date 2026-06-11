@@ -34,5 +34,5 @@ Engineering Managers da squad gastam ~2 horas semanais por colaborador coletando
 - **Código**: repositório atualmente vazio; cria estrutura de monorepo com `backend/` (FastAPI) e `frontend/` (React + Vite), além de `docker-compose` para MongoDB, RabbitMQ e Redis em desenvolvimento.
 - **APIs**: novas rotas versionadas `/api/v1` (webhook, leitura, auth).
 - **Dependências externas**: Google Sheets API (Service Account com leitura na planilha), Webhooks configurados no GitLab corporativo (URL + Secret Token), instâncias MongoDB/RabbitMQ/Redis.
-- **Infra/Observabilidade**: containers Docker prontos para Kubernetes; métricas e logs visíveis via Grafana; tracing OpenTelemetry.
+- **Infra/Observabilidade**: containers Docker orquestrados via Docker Compose (portáveis para Kubernetes); métricas Prometheus expostas em `/metrics` e logs estruturados (prontos para Grafana); tracing OpenTelemetry.
 - **Riscos conhecidos** (do PRD): indisponibilidade da planilha (retry exponencial + fallback do último sync), webhooks duplicados (idempotência via Redis).

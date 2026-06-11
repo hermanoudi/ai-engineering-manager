@@ -42,7 +42,7 @@
     {
       "goal": "Prover dados atualizados do Kanban",
       "metric": "Latência de sincronização programada do Google Sheets",
-      "target": "Sincronização automática a cada 1 hora"
+      "target": "Sincronização automática em intervalo configurável (SYNC_INTERVAL_MINUTES; default 60 min, 5 min em desenvolvimento local)"
     },
     {
       "goal": "Processar eventos do GitLab em tempo real",
@@ -53,7 +53,7 @@
   "scope": {
     "in_scope": [
       "Job assíncrono programado para leitura da planilha Google Sheets (cards-squadiqueijo) utilizando Google Sheets API.",
-      "Mapeamento e parser das colunas do Kanban: codCard, type, createdAt, owner, email, deadline, finished, doneDate e executionTime.",
+      "Mapeamento e parser das colunas do Kanban: codCard, type, createdAt, owner, email, deadline, finished, doneDate e executionTime. Card finalizado somente quando finished contém FINALIZADO (ou equivalente: TRUE, sim) e doneDate está preenchida; linhas inteiramente vazias são ignoradas pelo parser.",
       "Exposição de endpoint REST POST público e autenticado via Token Secreto para recebimento de Webhooks do GitLab.",
       "Parser de payloads do GitLab para os eventos: Push Events (Commits), Merge Request Events (Abertura/Merge) e Note Events (Reviews/Aprovações).",
       "Estruturação do modelo de dados unificado por colaborador baseado no e-mail corporativo."
@@ -70,7 +70,7 @@
       "name": "Ingestão Agendada do Kanban (Google Sheets)",
       "description": "Como assistente técnico do sistema, preciso ler periodicamente a planilha de controle de cards para mapear, calcular e precisar as métricas de fluxo do Kanban de cada colaborador.",
       "main_flow": [
-        "O agendador do FastAPI dispara o Job assíncrono (ex: a cada 1 hora).",
+        "O agendador (APScheduler) embarcado no FastAPI dispara o Job assíncrono no intervalo configurado por SYNC_INTERVAL_MINUTES.",
         "O sistema realiza autenticação na API do Google via Service Account e consome as linhas da aba cards-squadiqueijo.",
         "O parser itera sobre cada linha válida, extraindo o identificador codCard, o e-mail do colaborador (email) e o tempo de execução (executionTime).",
         "O sistema calcula a volumetria agregada (cards ativos, cards bloqueados e concluídos na semana).",
@@ -78,7 +78,7 @@
       ],
       "alternative_flows": [
         "Se o e-mail do colaborador na planilha estiver em branco ou fora do padrão, o card é computado apenas nas métricas macro da Squad (Dashboard Geral), pulando a associação ao Perfil Individual.",
-        "Se uma linha inteira estiver vazia, o parser encerra a iteração da tabela."
+        "Se uma linha inteira estiver vazia (inclusive entre o cabeçalho e os dados), o parser a ignora e continua nas linhas seguintes."
       ],
       "known_errors": [
         "Planilha inacessível (Erro de permissão da Service Account ou URL alterada): Registrar log de erro crítico e disparar alerta no Grafana.",
@@ -126,7 +126,7 @@
       "category": "security",
       "specifications": [
         "Autenticação obrigatória do GitLab via Secret Token configurado nas variáveis de ambiente do assistente.",
-        "Acesso à planilha restrito via credenciais de Service Account criptografadas no Google Secret Manager."
+        "Acesso à planilha restrito via credenciais de Service Account em arquivo JSON montado no container em /secrets/service-account.json (volume Docker somente leitura, fora do controle de versão; caminho configurável via GOOGLE_SERVICE_ACCOUNT_FILE)."
       ]
     },
     {

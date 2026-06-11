@@ -38,10 +38,31 @@ def test_execution_time_com_virgula():
     assert cards[0].execution_time == 2.5
 
 
-def test_linha_vazia_encerra_iteracao():
+def test_linha_vazia_e_ignorada():
     rows = [HEADER, _row(cod="CARD-1"), ["", "", "", "", "", "", "", "", ""], _row(cod="CARD-2")]
     cards = parse_rows(rows)
+    assert [c.cod_card for c in cards] == ["CARD-1", "CARD-2"]
+
+
+def test_linha_vazia_entre_cabecalho_e_dados():
+    rows = [HEADER, [], _row(cod="CARD-1")]
+    cards = parse_rows(rows)
     assert [c.cod_card for c in cards] == ["CARD-1"]
+
+
+def test_finalizado_com_done_date_marca_finished():
+    cards = parse_rows([HEADER, _row(finished="FINALIZADO", done="08/06/2026")])
+    assert cards[0].finished is True
+
+
+def test_finalizado_sem_done_date_continua_ativo():
+    cards = parse_rows([HEADER, _row(finished="FINALIZADO", done="")])
+    assert cards[0].finished is False
+
+
+def test_finished_vazio_continua_ativo():
+    cards = parse_rows([HEADER, _row(finished="", done="")])
+    assert cards[0].finished is False
 
 
 def test_email_invalido_vira_vazio():

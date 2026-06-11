@@ -17,10 +17,10 @@
 ## 3. Ingestão do Kanban (Google Sheets)
 
 - [x] 3.1 Implementar cliente Google Sheets com Service Account e leitura da aba `cards-squadiqueijo`
-- [x] 3.2 Implementar parser das 9 colunas: conversão de `executionTime` para decimal (inválido → 0 + warning), parada em linha vazia, card sem e-mail só nas métricas macro
+- [x] 3.2 Implementar parser das 9 colunas (mapeadas pelo nome no cabeçalho, colunas extras ignoradas): conversão de `executionTime` para decimal (inválido → 0 + warning), linha vazia ignorada, card finalizado somente com `finished` truthy ("FINALIZADO"/"TRUE"/"sim") + `doneDate` válida, card sem e-mail só nas métricas macro
 - [x] 3.3 Implementar upsert de `kanban_cards` por `codCard` e recálculo dos agregados de Kanban em `collaborators` (ativos, bloqueados, concluídos na semana, tempo médio)
 - [x] 3.4 Implementar Job com APScheduler (intervalo configurável), lock distribuído via Redis `SET NX`, retry exponencial (tenacity) e registro em `sync_runs` (sucesso/falha, linhas processadas)
-- [x] 3.5 Testes unitários do parser (linha válida, executionTime inválido, linha vazia, e-mail ausente) e teste do job com Sheets mockado
+- [x] 3.5 Testes unitários do parser (linha válida, executionTime inválido, linha vazia ignorada, regra de finalização FINALIZADO + doneDate, e-mail ausente) e teste do job com Sheets mockado
 
 ## 4. Ingestão de Webhooks do GitLab
 

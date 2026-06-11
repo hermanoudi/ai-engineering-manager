@@ -1,8 +1,8 @@
 ### PRD: AI Engineering Manager Assistant Ingestão e Consolidação de Dados (Kanban & GitLab)
 
-Versão: 1.0
+Versão: 1.1
 
-Data: 2026-06-10
+Data: 2026-06-11 (1.0 em 2026-06-10; 1.1 alinha o documento à implementação: APScheduler, regra de finalização de cards, linhas vazias ignoradas, credencial via volume Docker e observabilidade Prometheus)
 
 Responsável: Hermano Flávio de Moura
 
@@ -43,7 +43,7 @@ Problemas priorizados
 | Objetivo | Métrica | Meta |
 | --- | --- | --- |
 | Centralizar dados operacionais | Tempo gasto na coleta e consolidação manual por colaborador | Redução de 2 horas para menos de 24 minutos por colaborador (-80%) |
-| Prover dados atualizados do Kanban | Latência de sincronização programada do Google Sheets | Sincronização automática a cada 1 hora |
+| Prover dados atualizados do Kanban | Latência de sincronização programada do Google Sheets | Sincronização automática em intervalo configurável (`SYNC_INTERVAL_MINUTES`; default 60 min, 5 min em desenvolvimento local) |
 | Processar eventos do GitLab em tempo real | Tempo de resposta do endpoint de Webhook | p95 < 100 ms para recepção e enfileiramento do payload |
 
 ---
@@ -52,8 +52,8 @@ Problemas priorizados
 
 Incluso
 
-* Job assíncrono programado (Celery/FastAPI Cron) para leitura da planilha Google Sheets (`cards-squadiqueijo`) utilizando Google Sheets API.
-* Mapeamento e parser das colunas do Kanban: `codCard`, `type`, `createdAt`, `owner`, `email`, `deadline`, `finished`, `doneDate` e `executionTime`.
+* Job assíncrono programado (APScheduler embarcado no processo FastAPI) para leitura da planilha Google Sheets (`cards-squadiqueijo`) utilizando Google Sheets API, com lock distribuído em Redis para impedir execução concorrente entre réplicas.
+* Mapeamento e parser das colunas do Kanban: `codCard`, `type`, `createdAt`, `owner`, `email`, `deadline`, `finished`, `doneDate` e `executionTime`. Um card é considerado finalizado somente quando `finished` contém "FINALIZADO" (ou valor equivalente: "TRUE", "sim") e `doneDate` está preenchida com a data de fechamento; demais cards contam como ativos. Linhas inteiramente vazias da planilha são ignoradas pelo parser.
 * Exposição de endpoint REST POST público e autenticado via Token Securo para recebimento de Webhooks do GitLab.
 * Parser de payloads do GitLab para os eventos: *Push Events* (Commits), *Merge Request Events* (Abertura/Merge) e *Note Events* (Reviews/Aprovações).
 * Estruturação do modelo de dados unificado por colaborador baseado no e-mail corporativo (`@luizalabs.com`).
@@ -81,7 +81,7 @@ PARA calcular as métricas de Lead Time, Cycle Time e vazão por desenvolvedor d
 
 **Fluxo principal**
 
-1. O agendador do FastAPI dispara o Job assíncrono (ex: a cada 1 hora).
+1. O agendador (APScheduler) embarcado no FastAPI dispara o Job assíncrono no intervalo configurado por `SYNC_INTERVAL_MINUTES`.
 2. O sistema realiza autenticação na API do Google via Service Account e consome as linhas da aba `cards-squadiqueijo`.
 3. O parser itera sobre cada linha válida, extraindo o identificador `codCard`, o e-mail do colaborador (`email`) e o tempo de execução (`executionTime`).
 4. O sistema calcula a volumetria agregada (cards ativos, cards bloqueados e concluídos na semana).
@@ -90,11 +90,12 @@ PARA calcular as métricas de Lead Time, Cycle Time e vazão por desenvolvedor d
 **Fluxos alternativos e exceções**
 
 * Se o e-mail do colaborador na planilha estiver em branco ou fora do padrão, o card é computado apenas nas métricas macro da Squad (Dashboard Geral), pulando a associação ao Perfil Individual.
-* Se uma linha inteira estiver vazia, o parser encerra a iteração da tabela.
+* Se uma linha inteira estiver vazia (inclusive entre o cabeçalho e os dados), o parser a ignora e continua nas linhas seguintes — a API do Sheets já omite as linhas vazias do final da aba.
+* Em ambiente de desenvolvimento sem a credencial de Service Account presente, o sistema usa dados mock locais no lugar da API do Google (fallback transparente, com log informativo).
 
 **Erros previstos**
 
-* Planilha inacessível (Erro de permissão da Service Account ou URL alterada): Registrar log de erro crítico e disparar alerta no Grafana.
+* Planilha inacessível (Erro de permissão da Service Account ou URL alterada): após retry exponencial (até 4 tentativas), registrar log de erro crítico estruturado, gravar a falha em `sync_runs` e incrementar o contador Prometheus `sync_runs_total{status="failure"}` (base para alerta no Grafana).
 * Erro de tipo de dados (ex: `executionTime` contendo string inválida em vez de número): Salvar o registro como zero e logar warning no parser.
 
 **Prioridade:** Alta
@@ -148,7 +149,7 @@ Disponibilidade
 Segurança e autorização
 
 * Autenticação obrigatória do GitLab via Secret Token configurado nas variáveis de ambiente do assistente.
-* Acesso à planilha restrito via credenciais de Service Account criptografadas no Google Secret Manager.
+* Acesso à planilha restrito via credenciais de Service Account em arquivo JSON montado no container em `/secrets/service-account.json` (volume Docker somente leitura, fora do controle de versão; caminho configurável via `GOOGLE_SERVICE_ACCOUNT_FILE`).
 
 Observabilidade
 
@@ -162,7 +163,7 @@ Confiabilidade e integridade de dados
 Compatibilidade e portabilidade
 
 * API construída em FastAPI (Python 3.12) exposta como REST JSON versionado `/api/v1`.
-* Serviço empacotado como container Docker pronto para rodar em Kubernetes.
+* Serviço empacotado como containers Docker orquestrados via Docker Compose (api, worker, frontend, MongoDB, RabbitMQ e Redis), portável para Kubernetes.
 
 ---
 
@@ -243,7 +244,7 @@ Checklist objetivo que define se a feature está pronta.
 * O endpoint `/api/v1/webhooks/gitlab` valida com sucesso o Secret Token e recusa conexões com HTTP 401 se o token estiver errado ou ausente.
 * Payload recebido do GitLab é inserido com sucesso na fila do RabbitMQ e processado sem travar a resposta HTTP do endpoint.
 * O sistema unifica as métricas do Sheets e do GitLab usando o e-mail do desenvolvedor como chave única no MongoDB.
-* Logs estruturados e métricas de erro por endpoint estão visíveis via Grafana.
+* Logs estruturados emitidos e métricas Prometheus expostas em `/metrics` (sincronizações, webhooks, eventos processados), prontas para scraping e visualização no Grafana.
 
 ---
 
@@ -260,7 +261,3 @@ Estratégia de validação
 
 * Execução automatizada via CI/CD pipelines no GitLab.
 * Validação exploratória local em ambiente de desenvolvimento consumindo dados mockados da planilha original de teste.
-
----
-
-Gostaria que eu gerasse a exportação desse PRD detalhado no formato **JSON estruturado (com as chaves em inglês)** conforme as regras do prompt, para que você possa alimentar o seu assistente de desenvolvimento?
